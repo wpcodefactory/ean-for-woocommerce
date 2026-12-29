@@ -2,12 +2,12 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: EAN Barcode Generator for WooCommerce: UPC, ISBN & GTIN Inventory 5.6.1\n"
+"Project-Id-Version: EAN Barcode Generator for WooCommerce: UPC, ISBN & GTIN Inventory 6.0.0\n"
 "Report-Msgid-Bugs-To: https://wpfactory.com/\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T10:59:22+00:00\n"
+"POT-Creation-Date: 2026-12-29T12:02:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: ean-for-woocommerce\n"
@@ -134,22 +134,22 @@ msgid "The code %1$s is not saved: it is already used by \"%2$s\" (#%3$d)."
 msgstr ""
 
 #: includes/class-wpfactory-wc-ean-edit.php:415
-#: includes/class-wpfactory-wc-ean-shortcodes.php:703
+#: includes/class-wpfactory-wc-ean-shortcodes.php:704
 msgid "Valid EAN"
 msgstr ""
 
 #: includes/class-wpfactory-wc-ean-edit.php:416
-#: includes/class-wpfactory-wc-ean-shortcodes.php:704
+#: includes/class-wpfactory-wc-ean-shortcodes.php:705
 msgid "Invalid EAN"
 msgstr ""
 
 #: includes/class-wpfactory-wc-ean-edit.php:420
-#: includes/class-wpfactory-wc-ean-shortcodes.php:671
+#: includes/class-wpfactory-wc-ean-shortcodes.php:672
 msgid "Unique EAN"
 msgstr ""
 
 #: includes/class-wpfactory-wc-ean-edit.php:421
-#: includes/class-wpfactory-wc-ean-shortcodes.php:672
+#: includes/class-wpfactory-wc-ean-shortcodes.php:673
 msgid "Duplicated EAN"
 msgstr ""
 

@@ -2,9 +2,9 @@
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
 Tags: woocommerce, ean, gtin, barcode, upc
 Requires at least: 5.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.6.1
+Stable tag: 6.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -226,6 +226,9 @@ Once activated, access the plugin's settings by navigating to the "WPFactory" me
 * Fix - Generate button and product meta shortcode - User permissions are checked.
 * Fix - Shortcodes - Product image - PHP warning for products without an image.
 * Fix - Saved message is shown in all sections.
+* Dev - WPFactory Cross-Selling - Library updated (to v1.2.4).
+* Tested up to: 7.2.
+* WC tested up to: 11.4.
 
 = 5.6.1 - 19/11/2026 =
 * Dev - Coding standards improved.

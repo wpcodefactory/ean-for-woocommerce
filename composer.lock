@@ -11,7 +11,7 @@
             "version": "v1.1.4",
             "source": {
                 "type": "git",
-                "url": "https://github.com/wpcodefactory/wpfactory-admin-menu.git",
+                "url": "git@github.com:wpcodefactory/wpfactory-admin-menu.git",
                 "reference": "52aa90349253dce5a91837e004e62576f8684059"
             },
             "dist": {
@@ -48,24 +48,20 @@
                     "@composer run wp-make-mo"
                 ]
             },
-            "support": {
-                "source": "https://github.com/wpcodefactory/wpfactory-admin-menu/tree/v1.1.4",
-                "issues": "https://github.com/wpcodefactory/wpfactory-admin-menu/issues"
-            },
             "time": "2026-10-14T20:54:53+00:00"
         },
         {
             "name": "wpfactory/wpfactory-cross-selling",
-            "version": "v1.1.7",
+            "version": "v1.2.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wpcodefactory/wpfactory-cross-selling.git",
-                "reference": "0fb1b6ddca7956b1608275dc8ff5e2e7f7bbd495"
+                "reference": "6c27a649bc5ceb2f56f973f30ada86914e519bf7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wpcodefactory/wpfactory-cross-selling/zipball/0fb1b6ddca7956b1608275dc8ff5e2e7f7bbd495",
-                "reference": "0fb1b6ddca7956b1608275dc8ff5e2e7f7bbd495",
+                "url": "https://api.github.com/repos/wpcodefactory/wpfactory-cross-selling/zipball/6c27a649bc5ceb2f56f973f30ada86914e519bf7",
+                "reference": "6c27a649bc5ceb2f56f973f30ada86914e519bf7",
                 "shasum": ""
             },
             "require": {
@@ -79,6 +75,9 @@
             "autoload": {
                 "classmap": [
                     "src/php/"
+                ],
+                "files": [
+                    "src/php/my-plugins/loader.php"
                 ]
             },
             "scripts": {
@@ -101,10 +100,10 @@
                 ]
             },
             "support": {
-                "source": "https://github.com/wpcodefactory/wpfactory-cross-selling/tree/v1.1.7",
+                "source": "https://github.com/wpcodefactory/wpfactory-cross-selling/tree/v1.2.4",
                 "issues": "https://github.com/wpcodefactory/wpfactory-cross-selling/issues"
             },
-            "time": "2026-10-06T18:59:26+00:00"
+            "time": "2026-12-11T21:55:34+00:00"
         }
     ],
     "packages-dev": [],
@@ -115,5 +114,5 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }
