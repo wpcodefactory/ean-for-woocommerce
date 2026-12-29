@@ -26,6 +26,8 @@ jQuery( document ).ready( function () {
 		jQuery.post( ajaxurl, data, function( response ) {
 			if ( response ) {
 				jQuery( '#' + data['input'] ).val( response ).trigger( 'change' );
+			} else if ( wpfactoryWCEANGenerateButton.noCode ) {
+				window.alert( wpfactoryWCEANGenerateButton.noCode );
 			}
 			jQuery( '#spinner-' + data['input'] ).removeClass( 'is-active' );
 		} );

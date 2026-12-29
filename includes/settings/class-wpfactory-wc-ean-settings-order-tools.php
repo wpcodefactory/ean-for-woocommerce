@@ -40,7 +40,7 @@ class WPFactory_WC_EAN_Settings_Order_Tools extends WPFactory_WC_EAN_Settings_Se
 				'title'    => __( 'Order Tools', 'ean-for-woocommerce' ),
 				'desc'     => sprintf(
 					/* Translators: %s: Dashicon. */
-					__( 'Check the %s box and "Save changes" to run the tool. Please note that there is no undo for these tools.', 'ean-for-woocommerce' ),
+					__( 'Check the %s box and "Save changes" to run the tool. To see first what will change, use "Run a tool" above.', 'ean-for-woocommerce' ),
 					'<span class="dashicons dashicons-admin-generic"></span>'
 				),
 				'type'     => 'title',

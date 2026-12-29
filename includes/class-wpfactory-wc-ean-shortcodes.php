@@ -322,6 +322,29 @@ class WPFactory_WC_EAN_Shortcodes {
 	}
 
 	/**
+	 * is_meta_key_allowed.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function is_meta_key_allowed( $key ) {
+		$public_keys = array(
+			wpfactory_wc_ean()->core->ean_key, '_sku', '_global_unique_id', '_price', '_regular_price', '_sale_price',
+			'_stock', '_stock_status', '_weight', '_length', '_width', '_height',
+		);
+		$is_allowed  = (
+			! empty( $this->data ) ||               // templates in the plugin settings
+			! is_protected_meta( $key, 'post' ) ||
+			in_array( $key, $public_keys, true )
+		);
+		if ( ! $is_allowed ) {
+			$post       = get_post();
+			$is_allowed = ( ! $post || 'product' === $post->post_type || user_can( (int) $post->post_author, 'edit_products' ) );
+		}
+		return apply_filters( 'alg_wc_ean_product_meta_shortcode_is_key_allowed', $is_allowed, $key );
+	}
+
+	/**
 	 * product_meta_shortcode.
 	 *
 	 * @version 4.9.3
@@ -345,6 +368,11 @@ class WPFactory_WC_EAN_Shortcodes {
 
 		// Check the required atts
 		if ( '' === $atts['key'] || ! ( $product_id = $this->get_shortcode_att( 'product_id', $atts, get_the_ID() ) ) ) {
+			return '';
+		}
+
+		// Hidden meta in the content of a post: only if its author may edit products
+		if ( ! $this->is_meta_key_allowed( $atts['key'] ) ) {
 			return '';
 		}
 

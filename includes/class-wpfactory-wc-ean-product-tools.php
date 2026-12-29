@@ -15,6 +15,27 @@ if ( ! class_exists( 'WPFactory_WC_EAN_Product_Tools' ) ) :
 class WPFactory_WC_EAN_Product_Tools {
 
 	/**
+	 * first_saves.
+	 *
+	 * @version 6.0.0
+	 */
+	public $first_saves = array();
+
+	/**
+	 * used_eans.
+	 *
+	 * @version 6.0.0
+	 */
+	public $used_eans;
+
+	/**
+	 * next_numbers.
+	 *
+	 * @version 6.0.0
+	 */
+	public $next_numbers = array();
+
+	/**
 	 * Constructor.
 	 *
 	 * @version 5.5.8
@@ -31,6 +52,7 @@ class WPFactory_WC_EAN_Product_Tools {
 		add_action( 'alg_wc_ean_settings_saved', array( $this, 'products_create' ) );
 
 		// Automatic actions
+		add_action( 'transition_post_status', array( $this, 'on_transition_post_status' ), 10, 3 );
 		add_action( 'wp_insert_post', array( $this, 'on_insert_post_product' ), PHP_INT_MAX, 3 );
 		add_action( 'woocommerce_new_product', array( $this, 'on_new_product' ), PHP_INT_MAX );
 		add_action( 'woocommerce_update_product', array( $this, 'on_update_product' ), PHP_INT_MAX );
@@ -40,7 +62,7 @@ class WPFactory_WC_EAN_Product_Tools {
 			add_action( 'init', array( $this, 'schedule_products_periodic_action' ) );
 			add_action( 'alg_wc_ean_products_periodic_action', array( $this, 'process_products_periodic_action' ) );
 		} else {
-			add_action( 'init', array( $this, 'unschedule_products_periodic_action' ) );
+			add_action( 'admin_init', array( $this, 'unschedule_products_periodic_action' ) );
 		}
 
 		// "Products > Bulk actions"
@@ -179,7 +201,11 @@ class WPFactory_WC_EAN_Product_Tools {
 	 * @since   2.9.0
 	 */
 	function unschedule_products_periodic_action() {
-		if ( function_exists( 'as_unschedule_all_actions' ) ) {
+		if (
+			function_exists( 'as_has_scheduled_action' ) &&
+			! wp_doing_ajax() &&
+			as_has_scheduled_action( 'alg_wc_ean_products_periodic_action' )
+		) {
 			as_unschedule_all_actions( 'alg_wc_ean_products_periodic_action' );
 		}
 	}
@@ -384,12 +410,16 @@ class WPFactory_WC_EAN_Product_Tools {
 		if ( 'yes' === get_option( 'alg_wc_ean_tool_delete_product_meta', 'no' ) ) {
 			update_option( 'alg_wc_ean_tool_delete_product_meta', 'no' );
 			if ( current_user_can( 'manage_woocommerce' ) ) {
-				$count = 0;
+				$count  = 0;
+				$runner = wpfactory_wc_ean()->core->tool_runner;
+				$runner->start_undo( 'delete' );
+				$runner->start_recording( 'delete' );
 				foreach ( $this->get_products() as $product_id ) {
 					if ( delete_post_meta( $product_id, wpfactory_wc_ean()->core->ean_key ) ) {
 						$count++;
 					}
 				}
+				$runner->stop_recording();
 				if ( method_exists( 'WC_Admin_Settings', 'add_message' ) ) {
 					WC_Admin_Settings::add_message(
 						sprintf(
@@ -434,7 +464,63 @@ class WPFactory_WC_EAN_Product_Tools {
 	 * @since   5.5.8
 	 */
 	function on_insert_post_product( $post_id, $post, $update ) {
+		if ( $this->is_waiting_for_first_save( $post ) ) {
+			return;
+		}
+		if ( isset( $this->first_saves[ $post_id ] ) ) {
+			unset( $this->first_saves[ $post_id ] );
+			$this->on_create_update_product( $post_id, $post->post_type, false );
+		}
 		$this->on_create_update_product( $post_id, $post->post_type, $update );
+	}
+
+	/**
+	 * is_waiting_for_first_save.
+	 *
+	 * Opening the "Add new product" page creates an "auto draft". It must not use up a code from the list or a counter number,
+	 * as the product may never be saved.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function is_waiting_for_first_save( $post ) {
+		if ( 'auto-draft' !== $post->post_status || ! in_array( $post->post_type, array( 'product', 'product_variation' ), true ) ) {
+			return false;
+		}
+		return $this->is_limited_action( get_option( 'alg_wc_ean_tool_product_action_on_new', '' ) );
+	}
+
+	/**
+	 * is_limited_action.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function is_limited_action( $action ) {
+		if ( 'assign_list' === $action ) {
+			return true;
+		}
+		if ( 'generate' === $action ) {
+			$data = $this->get_generate_data();
+			return ( 'counter' === $data['seed_method'] );
+		}
+		return false;
+	}
+
+	/**
+	 * on_transition_post_status.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function on_transition_post_status( $new_status, $old_status, $post ) {
+		if (
+			'auto-draft' === $old_status && ! in_array( $new_status, array( 'auto-draft', 'trash' ), true ) &&
+			in_array( $post->post_type, array( 'product', 'product_variation' ), true ) &&
+			$this->is_limited_action( get_option( 'alg_wc_ean_tool_product_action_on_new', '' ) )
+		) {
+			$this->first_saves[ $post->ID ] = true;
+		}
 	}
 
 	/**
@@ -549,12 +635,7 @@ class WPFactory_WC_EAN_Product_Tools {
 						break;
 
 					case 'assign_list':
-						$data = get_option( 'alg_wc_ean_tool_product_assign_list', '' );
-						if ( '' !== $data ) {
-							$data = array_map( 'trim', explode( PHP_EOL, $data ) );
-							$ean  = array_shift( $data );
-							update_option( 'alg_wc_ean_tool_product_assign_list', ( empty( $data ) ? '' : implode( PHP_EOL, $data ) ) );
-						}
+						$ean = $this->take_from_list( $post_id );
 						break;
 
 				}
@@ -592,7 +673,7 @@ class WPFactory_WC_EAN_Product_Tools {
 						break;
 
 					case 'copy_to_sku':
-						update_post_meta( $post_id, '_sku', $current_ean );
+						$this->copy_to_sku( $post_id, $current_ean );
 						break;
 
 					case 'copy_to_meta':
@@ -645,38 +726,40 @@ class WPFactory_WC_EAN_Product_Tools {
 	}
 
 	/**
-	 * process_action_for_all_products.
+	 * prepare_action.
 	 *
-	 * @version 5.5.6
-	 * @since   2.9.0
+	 * @version 6.0.0
+	 * @since   6.0.0
 	 *
-	 * @todo    (dev) Copy to: do NOT overwrite?
-	 * @todo    (dev) `array_shift()` vs `array_reverse()` + `array_pop()`?
+	 * @return  array With `data` or `error`.
 	 */
-	function process_action_for_all_products( $action ) {
+	function prepare_action( $action ) {
+
+		$data = array();
 
 		// Prepare (and validate) data
 		switch ( $action ) {
 
 			case 'generate':
 				$data = $this->get_generate_data();
+				$this->load_used_eans();
 				break;
 
 			case 'copy_meta':
 				$data = array_replace( array( 'key' => '', 'sub_key' => '' ), get_option( 'alg_wc_ean_tool_product_copy_meta', array() ) );
 				if ( '' === $data['key'] ) {
-					return array( 'result' => false, 'message' => __( 'Please set the "Meta key" option.', 'ean-for-woocommerce' ) );
+					return array( 'error' => __( 'Please set the "Meta key" option.', 'ean-for-woocommerce' ) );
 				}
 				break;
 
 			case 'copy_attr':
 				$data = get_option( 'alg_wc_ean_tool_product_copy_attr', array() );
 				if ( ! isset( $data['product_attribute'] ) || '' === $data['product_attribute'] ) {
-					return array( 'result' => false, 'message' => __( 'Please set the "Product attribute" option.', 'ean-for-woocommerce' ) );
+					return array( 'error' => __( 'Please set the "Product attribute" option.', 'ean-for-woocommerce' ) );
 				}
 				if ( 'alg_wc_ean_product_attribute_custom' === $data['product_attribute'] ) {
 					if ( ! isset( $data['product_attribute_custom'] ) || '' === $data['product_attribute_custom'] ) {
-						return array( 'result' => false, 'message' => __( 'Please set the "Custom product attribute" option.', 'ean-for-woocommerce' ) );
+						return array( 'error' => __( 'Please set the "Custom product attribute" option.', 'ean-for-woocommerce' ) );
 					}
 					$data['product_attribute'] = $data['product_attribute_custom'];
 				}
@@ -685,10 +768,11 @@ class WPFactory_WC_EAN_Product_Tools {
 			case 'assign_list':
 				$data = get_option( 'alg_wc_ean_tool_product_assign_list', '' );
 				if ( '' === $data ) {
-					return array( 'result' => false, 'message' => __( 'Please set the "List" option.', 'ean-for-woocommerce' ) );
+					return array( 'error' => __( 'Please set the "List" option.', 'ean-for-woocommerce' ) );
 				} else {
-					$data = array_map( 'trim', explode( PHP_EOL, $data ) );
+					$data = $this->parse_list( $data );
 				}
+				$this->load_used_eans();
 				break;
 
 			case 'copy_to_meta':
@@ -696,7 +780,7 @@ class WPFactory_WC_EAN_Product_Tools {
 				$data['keys']     = ( isset( $data['key'] )     && '' !== $data['key']     ? explode( ',', $data['key'] )     : array() );
 				$data['sub_keys'] = ( isset( $data['sub_key'] ) && '' !== $data['sub_key'] ? explode( ',', $data['sub_key'] ) : array() );
 				if ( empty( $data['keys'] ) ) {
-					return array( 'result' => false, 'message' => __( 'Please set the "Meta key" option.', 'ean-for-woocommerce' ) );
+					return array( 'error' => __( 'Please set the "Meta key" option.', 'ean-for-woocommerce' ) );
 				}
 				break;
 
@@ -707,106 +791,163 @@ class WPFactory_WC_EAN_Product_Tools {
 
 		}
 
+		return array( 'data' => $data );
+
+	}
+
+	/**
+	 * process_action_for_product.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 *
+	 * @return  int|false Number of changes, or `false` if there is no free code left.
+	 */
+	function process_action_for_product( $action, $product_id, &$data ) {
+		$core        = wpfactory_wc_ean()->core;
+		$current_ean = get_post_meta( $product_id, $core->ean_key, true );
+
+		// Action: Get stats
+		if ( 'get_stats' === $action ) {
+			return ( '' === $current_ean ? 1 : 0 );
+		}
+
+		// Action: Delete
+		if ( 'delete' === $action ) {
+			return ( delete_post_meta( $product_id, $core->ean_key ) ? 1 : 0 );
+		}
+
+		// Action: Copy to product SKU/meta/attribute, or to the WooCommerce GTIN field
+		if ( in_array( $action, array( 'copy_to_sku', 'copy_to_meta', 'gtin_from' ), true ) || ( 'copy_to_attr' === $action && '' !== $data['product_attribute'] ) ) {
+			if ( '' === $current_ean ) {
+				return 0;
+			}
+			switch ( $action ) {
+				case 'copy_to_sku':
+					return ( $this->copy_to_sku( $product_id, $current_ean ) ? 1 : 0 );
+				case 'copy_to_attr':
+					return ( $this->add_product_attribute( $product_id, $current_ean, $data['product_attribute'] ) ? 1 : 0 );
+				case 'gtin_from':
+					return ( '' === (string) get_post_meta( $product_id, WPFactory_WC_EAN_GTIN::GTIN_KEY, true ) && $core->gtin->set_gtin( $product_id, $current_ean ) ? 1 : 0 );
+			}
+			$count = 0;
+			foreach ( $data['keys'] as $i => $key ) {
+				if ( '' === $key ) {
+					continue;
+				}
+				$_value = $current_ean;
+				if ( isset( $data['sub_keys'][ $i ] ) && '' !== $data['sub_keys'][ $i ] ) {
+					if ( '' === ( $_value = get_post_meta( $product_id, $key, true ) ) ) {
+						$_value = array();
+					} elseif ( ! is_array( $_value ) ) {
+						continue;
+					}
+					$_value[ $data['sub_keys'][ $i ] ] = $current_ean;
+				}
+				if ( update_post_meta( $product_id, $key, $_value ) ) {
+					$count++;
+				}
+			}
+			return $count;
+		}
+
+		// Action: Generate, Copy from SKU/ID/meta, Assign from the list
+		if ( '' !== $current_ean ) {
+			return 0;
+		}
+		$ean = '';
+		switch ( $action ) {
+			case 'generate':
+				$ean = $this->generate_ean( $product_id, $data );
+				break;
+			case 'copy_sku':
+				$ean = ( ( $product = wc_get_product( $product_id ) ) ? $product->get_sku() : get_post_meta( $product_id, '_sku', true ) );
+				break;
+			case 'copy_id':
+				$ean = $product_id;
+				break;
+			case 'copy_meta':
+				$ean = get_post_meta( $product_id, $data['key'], true );
+				if ( '' !== $data['sub_key'] ) {
+					$ean = ( isset( $ean[ $data['sub_key'] ] ) ? $ean[ $data['sub_key'] ] : '' );
+				}
+				break;
+			case 'copy_attr':
+				$ean = ( ( $product = wc_get_product( $product_id ) ) ? $product->get_attribute( $data['product_attribute'] ) : get_post_meta( $product_id, 'attribute_' . $data['product_attribute'], true ) );
+				break;
+			case 'assign_list':
+				$ean = $this->shift_free_ean( $data, $product_id );
+				break;
+			case 'gtin_to':
+				$ean = (string) get_post_meta( $product_id, WPFactory_WC_EAN_GTIN::GTIN_KEY, true );
+				$ean = ( $core->is_gtin( $ean ) && ! $core->get_product_id_by_ean( $core->normalize_code( $ean ), $product_id ) ? $core->normalize_code( $ean ) : '' );
+				break;
+		}
+		if ( '' === $ean ) {
+			return ( 'generate' === $action ? false : 0 );
+		}
+		if ( ! $core->set_ean( $product_id, $ean ) ) {
+			return 0;
+		}
+		if ( 'generate' === $action && '' !== $data['product_attribute'] ) {
+			$this->add_product_attribute( $product_id, $ean, $data['product_attribute'] );
+		}
+		return 1;
+	}
+
+	/**
+	 * save_list.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function save_list( $list ) {
+		update_option( 'alg_wc_ean_tool_product_assign_list', implode( PHP_EOL, $list ) );
+	}
+
+	/**
+	 * process_action_for_all_products.
+	 *
+	 * @version 6.0.0
+	 * @since   2.9.0
+	 *
+	 * @todo    (dev) Copy to: do NOT overwrite?
+	 * @todo    (dev) `array_shift()` vs `array_reverse()` + `array_pop()`?
+	 */
+	function process_action_for_all_products( $action ) {
+
+		// Prepare (and validate) data
+		$prepared = $this->prepare_action( $action );
+		if ( isset( $prepared['error'] ) ) {
+			return array( 'result' => false, 'message' => $prepared['error'] );
+		}
+		$data = $prepared['data'];
+
 		// Product loop
 		$products = $this->get_products( $action );
 		$total    = count( $products );
 		$count    = 0;
+		$no_code  = 0;
 		foreach ( $products as $product_id ) {
-			$current_ean = get_post_meta( $product_id, wpfactory_wc_ean()->core->ean_key, true );
-
-			// Action: Get stats
-			if ( 'get_stats' === $action ) {
-				if ( '' === $current_ean ) {
-					$count++;
-				}
+			$result = $this->process_action_for_product( $action, $product_id, $data );
+			if ( false === $result ) {
+				$no_code++;
 				continue;
 			}
-
-			// Action: Copy to product SKU/meta/attribute
-			if ( 'copy_to_sku' === $action ) {
-				if ( '' !== $current_ean ) {
-					if ( update_post_meta( $product_id, '_sku', $current_ean ) ) {
-						$count++;
-					}
+			$count += $result;
+			if ( 'assign_list' === $action ) {
+				// Save the list on the way, i.e., not only at the end: the request can be stopped by a time limit
+				if ( $result && 0 === $count % 50 ) {
+					$this->save_list( $data );
 				}
-				continue;
-			}
-			if ( 'copy_to_meta' === $action ) {
-				if ( '' !== $current_ean ) {
-					foreach ( $data['keys'] as $i => $key ) {
-						if ( '' === $key ) {
-							continue;
-						}
-						if ( isset( $data['sub_keys'][ $i ] ) && '' !== $data['sub_keys'][ $i ] ) {
-							if ( '' === ( $_value = get_post_meta( $product_id, $key, true ) ) ) {
-								$_value = array();
-							} elseif ( ! is_array( $_value ) ) {
-								continue;
-							}
-							$_value[ $data['sub_keys'][ $i ] ] = $current_ean;
-							if ( update_post_meta( $product_id, $key, $_value ) ) {
-								$count++;
-							}
-						} else {
-							if ( update_post_meta( $product_id, $key, $current_ean ) ) {
-								$count++;
-							}
-						}
-					}
+				if ( empty( $data ) ) {
+					break;
 				}
-				continue;
 			}
-			if ( 'copy_to_attr' === $action && '' !== $data['product_attribute'] ) {
-				if ( '' !== $current_ean ) {
-					if ( $this->add_product_attribute( $product_id, $current_ean, $data['product_attribute'] ) ) {
-						$count++;
-					}
-				}
-				continue;
-			}
-
-			// Action: Generate, Copy from SKU/ID/meta, Assign from the list
-			if ( '' !== $current_ean ) {
-				continue;
-			}
-			$ean = '';
-			switch ( $action ) {
-				case 'generate':
-					$ean = $this->generate_ean( $product_id, $data );
-					break;
-				case 'copy_sku':
-					$ean = ( ( $product = wc_get_product( $product_id ) ) ? $product->get_sku() : get_post_meta( $product_id, '_sku', true ) );
-					break;
-				case 'copy_id':
-					$ean = $product_id;
-					break;
-				case 'copy_meta':
-					$ean = get_post_meta( $product_id, $data['key'], true );
-					if ( '' !== $data['sub_key'] ) {
-						$ean = ( isset( $ean[ $data['sub_key'] ] ) ? $ean[ $data['sub_key'] ] : '' );
-					}
-					break;
-				case 'copy_attr':
-					$ean = ( ( $product = wc_get_product( $product_id ) ) ? $product->get_attribute( $data['product_attribute'] ) : get_post_meta( $product_id, 'attribute_' . $data['product_attribute'], true ) );
-					break;
-				case 'assign_list':
-					$ean = array_shift( $data );
-					break;
-			}
-			if ( '' !== $ean && wpfactory_wc_ean()->core->set_ean( $product_id, $ean ) ) {
-				if ( 'generate' === $action && '' !== $data['product_attribute'] ) {
-					$this->add_product_attribute( $product_id, $ean, $data['product_attribute'] );
-				}
-				$count++;
-			}
-			if ( 'assign_list' === $action && empty( $data ) ) {
-				break;
-			}
-
 		}
 
 		if ( 'assign_list' === $action ) {
-			update_option( 'alg_wc_ean_tool_product_assign_list', ( empty( $data ) ? '' : implode( PHP_EOL, $data ) ) );
+			$this->save_list( $data );
 		}
 
 		switch ( $action ) {
@@ -827,7 +968,12 @@ class WPFactory_WC_EAN_Product_Tools {
 				$message = __( 'EAN copied for %1$s products (%2$s total products).', 'ean-for-woocommerce' );
 		}
 
-		return array( 'result' => true, 'message' => sprintf( $message, $count, $total ) );
+		$message = sprintf( $message, $count, $total );
+		if ( $no_code ) {
+			$message .= ' ' . $this->get_no_free_codes_message( $no_code );
+		}
+
+		return array( 'result' => true, 'message' => $message );
 
 	}
 
@@ -863,7 +1009,15 @@ class WPFactory_WC_EAN_Product_Tools {
 						break;
 					}
 				}
+				$runner = wpfactory_wc_ean()->core->tool_runner;
+				if ( 'get_stats' !== $action ) {
+					$runner->start_undo( $action );
+					$runner->start_recording( $action );
+				}
 				$response = $this->process_action_for_all_products( $action );
+				if ( 'get_stats' !== $action ) {
+					$runner->stop_recording();
+				}
 				if ( ! empty( $response['message'] ) && method_exists( 'WC_Admin_Settings', 'add_message' ) ) {
 					WC_Admin_Settings::add_message( $response['message'] );
 				}
@@ -996,13 +1150,30 @@ class WPFactory_WC_EAN_Product_Tools {
 				break;
 
 		}
-		return str_pad( substr( $seed, 0, $length ), $length, '0', STR_PAD_LEFT );
+		return $this->format_seed( $seed, $length );
+	}
+
+	/**
+	 * format_seed.
+	 *
+	 * Uses the last digits when the number is too long: the first digits are the same for many products in a row.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function format_seed( $seed, $length ) {
+		if ( $length <= 0 ) {
+			return '';
+		}
+		return str_pad( substr( (string) $seed, -$length ), $length, '0', STR_PAD_LEFT );
 	}
 
 	/**
 	 * generate_ean.
 	 *
-	 * @version 4.0.0
+	 * Returns an empty string when there are no free codes left for the current settings.
+	 *
+	 * @version 6.0.0
 	 * @since   2.2.8
 	 */
 	function generate_ean( $product_id, $data ) {
@@ -1012,12 +1183,251 @@ class WPFactory_WC_EAN_Product_Tools {
 
 		$seed_prefix = apply_filters( 'alg_wc_ean_product_tools_generate_ean_seed_prefix', $data['seed_prefix'], $product_id );
 
+		// First choice: product ID or counter
 		$seed        = $this->get_seed( $data['seed_method'], $data['seed_length'], array( 'product_id' => $product_id ) );
-		$seed        = apply_filters( 'alg_wc_ean_product_tools_generate_ean_seed', $seed, $product_id );
+		$ean         = $this->build_ean( $prefix, $seed_prefix, $seed, $product_id );
+		if ( ! $this->is_ean_used( $ean, $product_id ) ) {
+			return $this->reserve_ean( $ean, $product_id );
+		}
 
-		$ean         = $prefix . $seed_prefix . $seed;
+		// The code belongs to another product: load all codes once, then look for a free one
+		$this->load_used_eans();
 
+		// Counter: next numbers
+		if ( 'counter' === $data['seed_method'] ) {
+			for ( $i = 0; $i < 100; $i++ ) {
+				$seed    = $this->get_seed( 'counter', $data['seed_length'], array( 'product_id' => $product_id ) );
+				$new_ean = $this->build_ean( $prefix, $seed_prefix, $seed, $product_id );
+				if ( $new_ean === $ean ) {
+					return $ean; // the code is set by a filter, i.e., it does not depend on the seed
+				}
+				if ( ! $this->is_ean_used( $new_ean, $product_id ) ) {
+					return $this->reserve_ean( $new_ean, $product_id );
+				}
+			}
+		}
+
+		// From the highest number down: these are the last ones to be needed by new product IDs
+		$range     = $prefix . '|' . $seed_prefix . '|' . $data['seed_length'];
+		$number    = (
+			isset( $this->next_numbers[ $range ] ) ?
+			$this->next_numbers[ $range ] :
+			(int) pow( 10, min( 9, max( 0, $data['seed_length'] ) ) ) - 1
+		);
+		$num_same  = 0;
+		while ( $number >= 0 ) {
+			$new_ean = $this->build_ean( $prefix, $seed_prefix, $this->format_seed( $number, $data['seed_length'] ), $product_id );
+			$number--;
+			if ( $new_ean === $ean ) {
+				$num_same++;
+				if ( $num_same > 1 ) {
+					return $ean; // the code is set by a filter, i.e., it does not depend on the seed
+				}
+				continue;
+			}
+			if ( ! $this->is_ean_used( $new_ean, $product_id ) ) {
+				$this->next_numbers[ $range ] = $number;
+				return $this->reserve_ean( $new_ean, $product_id );
+			}
+		}
+		$this->next_numbers[ $range ] = -1;
+
+		return '';
+	}
+
+	/**
+	 * build_ean.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function build_ean( $prefix, $seed_prefix, $seed, $product_id ) {
+		$seed = apply_filters( 'alg_wc_ean_product_tools_generate_ean_seed', $seed, $product_id );
+		$ean  = $prefix . $seed_prefix . $seed;
 		return $ean . $this->get_checksum( $ean );
+	}
+
+	/**
+	 * load_used_eans.
+	 *
+	 * Loads all codes at once, so that the tools do not need a database query for each new code.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function load_used_eans() {
+		if ( isset( $this->used_eans ) ) {
+			return;
+		}
+		global $wpdb;
+		$this->used_eans = array();
+		$rows            = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->prepare(
+				"SELECT pm.post_id, pm.meta_value
+				FROM {$wpdb->postmeta} AS pm
+				INNER JOIN {$wpdb->posts} AS p ON p.ID = pm.post_id
+				WHERE pm.meta_key = %s AND pm.meta_value != '' AND p.post_type IN ( 'product', 'product_variation' )",
+				wpfactory_wc_ean()->core->ean_key
+			)
+		);
+		foreach ( $rows as $row ) {
+			$this->used_eans[ $row->meta_value ] = (int) $row->post_id;
+		}
+	}
+
+	/**
+	 * is_ean_used.
+	 *
+	 * Checks if another product has the code.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function is_ean_used( $ean, $product_id ) {
+		if ( isset( $this->used_eans ) ) {
+			return ( isset( $this->used_eans[ $ean ] ) && (int) $this->used_eans[ $ean ] !== (int) $product_id );
+		}
+		global $wpdb;
+		return (bool) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->prepare(
+				"SELECT pm.post_id
+				FROM {$wpdb->postmeta} AS pm
+				INNER JOIN {$wpdb->posts} AS p ON p.ID = pm.post_id
+				WHERE pm.meta_key = %s AND pm.meta_value = %s AND pm.post_id != %d AND p.post_type IN ( 'product', 'product_variation' )
+				LIMIT 1",
+				wpfactory_wc_ean()->core->ean_key,
+				$ean,
+				$product_id
+			)
+		);
+	}
+
+	/**
+	 * reserve_ean.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function reserve_ean( $ean, $product_id ) {
+		if ( isset( $this->used_eans ) && ! isset( $this->used_eans[ $ean ] ) ) {
+			$this->used_eans[ $ean ] = (int) $product_id;
+		}
+		return $ean;
+	}
+
+	/**
+	 * get_no_free_codes_message.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function get_no_free_codes_message( $count ) {
+		return sprintf(
+			/* Translators: %s: Number of products. */
+			_n(
+				'%s product got no code: there are no free codes left for these settings. Use a longer code type or a shorter manufacturer code.',
+				'%s products got no code: there are no free codes left for these settings. Use a longer code type or a shorter manufacturer code.',
+				$count,
+				'ean-for-woocommerce'
+			),
+			number_format_i18n( $count )
+		);
+	}
+
+	/**
+	 * parse_list.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function parse_list( $list ) {
+		return array_values( array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) $list ) ), 'strlen' ) );
+	}
+
+	/**
+	 * shift_free_ean.
+	 *
+	 * Takes the first code that no other product has.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function shift_free_ean( &$list, $product_id ) {
+		while ( ! empty( $list ) ) {
+			$ean = array_shift( $list );
+			if ( ! $this->is_ean_used( $ean, $product_id ) ) {
+				return $this->reserve_ean( $ean, $product_id );
+			}
+		}
+		return '';
+	}
+
+	/**
+	 * take_from_list.
+	 *
+	 * Takes one code from the "Assign from the list" list. The lock is for two products saved at the same time.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function take_from_list( $product_id ) {
+		global $wpdb;
+		$option = 'alg_wc_ean_tool_product_assign_list';
+		$lock   = substr( $wpdb->prefix . 'wpfactory_wc_ean_list', -64 );
+		$wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK( %s, 5 )', $lock ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		// Read the list from the database, i.e., not from the cache of this request
+		$list = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $option ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$list = $this->parse_list( $list );
+		$ean  = '';
+		if ( ! empty( $list ) ) {
+			$ean = $this->shift_free_ean( $list, $product_id );
+			wp_cache_delete( $option, 'options' );
+			wp_cache_delete( 'alloptions', 'options' );
+			update_option( $option, implode( PHP_EOL, $list ) );
+		}
+
+		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK( %s )', $lock ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return $ean;
+	}
+
+	/**
+	 * copy_to_sku.
+	 *
+	 * Skips SKUs that another product has, and updates the WooCommerce product lookup table.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function copy_to_sku( $product_id, $ean ) {
+		$ean = (string) $ean;
+		if ( ! wc_product_has_unique_sku( $product_id, $ean ) ) {
+			return false;
+		}
+		$result = update_post_meta( $product_id, '_sku', $ean );
+		$this->update_sku_lookup_table( $product_id );
+		return (bool) $result;
+	}
+
+	/**
+	 * update_sku_lookup_table.
+	 *
+	 * WooCommerce searches for the SKU in this table.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function update_sku_lookup_table( $product_id ) {
+		global $wpdb;
+		if ( ! empty( $wpdb->wc_product_meta_lookup ) ) {
+			$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				$wpdb->wc_product_meta_lookup,
+				array( 'sku' => (string) get_post_meta( $product_id, '_sku', true ) ),
+				array( 'product_id' => $product_id )
+			);
+			wp_cache_delete( 'lookup_table', 'object_' . $product_id );
+		}
+		wc_delete_product_transients( $product_id );
 	}
 
 	/**

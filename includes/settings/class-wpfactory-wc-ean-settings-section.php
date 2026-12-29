@@ -87,7 +87,7 @@ class WPFactory_WC_EAN_Settings_Section {
 	function pro_msg( $msg = 'enable this section' ) {
 		return apply_filters(
 			'alg_wc_ean_settings',
-			'<p style="padding:15px;color:black;background-color:white;font-weight:bold;">' .
+			'<p class="wpfean-pro-msg">' .
 				sprintf(
 					'You will need <a target="_blank" href="https://wpfactory.com/item/ean-for-woocommerce/">EAN for WooCommerce Pro</a> plugin version to %s.',
 					$msg

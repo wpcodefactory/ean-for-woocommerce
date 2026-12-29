@@ -23,6 +23,27 @@ class WPFactory_WC_EAN_Core {
 	public $ean_key;
 
 	/**
+	 * gtin.
+	 *
+	 * @version 6.0.0
+	 */
+	public $gtin;
+
+	/**
+	 * code_check.
+	 *
+	 * @version 6.0.0
+	 */
+	public $code_check;
+
+	/**
+	 * tool_runner.
+	 *
+	 * @version 6.0.0
+	 */
+	public $tool_runner;
+
+	/**
 	 * edit.
 	 *
 	 * @version 4.7.0
@@ -149,6 +170,9 @@ class WPFactory_WC_EAN_Core {
 		$this->ean_key = get_option( 'alg_wc_ean_meta_key', '_alg_ean' );
 
 		if ( 'yes' === get_option( 'alg_wc_ean_plugin_enabled', 'yes' ) ) {
+			$this->gtin                   = require_once plugin_dir_path( __FILE__ ) . 'class-wpfactory-wc-ean-gtin.php';
+			$this->code_check             = require_once plugin_dir_path( __FILE__ ) . 'class-wpfactory-wc-ean-code-check.php';
+			$this->tool_runner            = require_once plugin_dir_path( __FILE__ ) . 'class-wpfactory-wc-ean-tool-runner.php';
 			$this->edit                   = require_once plugin_dir_path( __FILE__ ) . 'class-wpfactory-wc-ean-edit.php';
 			$this->admin                  = require_once plugin_dir_path( __FILE__ ) . 'class-wpfactory-wc-ean-admin.php';
 			$this->search                 = require_once plugin_dir_path( __FILE__ ) . 'class-wpfactory-wc-ean-search.php';
@@ -355,6 +379,90 @@ class WPFactory_WC_EAN_Core {
 		}
 
 		return apply_filters( 'alg_wc_ean_is_valid', $result, $value, $type );
+	}
+
+	/**
+	 * normalize_code.
+	 *
+	 * Removes spaces and hyphens, e.g., in "978-3-16-148410-0".
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function normalize_code( $code ) {
+		return str_replace( array( ' ', '-' ), '', trim( (string) $code ) );
+	}
+
+	/**
+	 * is_gtin.
+	 *
+	 * A code of 8, 12, 13 or 14 digits with a correct check digit. It does not depend on the "Type" option.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function is_gtin( $code ) {
+		$code = $this->normalize_code( $code );
+		if ( ! preg_match( '/^(\d{8}|\d{12,14})$/', $code ) ) {
+			return false;
+		}
+		$sum = 0;
+		foreach ( array_reverse( str_split( substr( $code, 0, -1 ) ) ) as $i => $digit ) {
+			$sum += (int) $digit * ( 0 === $i % 2 ? 3 : 1 );
+		}
+		return ( (int) substr( $code, -1 ) === ( 10 - $sum % 10 ) % 10 );
+	}
+
+	/**
+	 * is_in_store_code.
+	 *
+	 * GS1 keeps these prefixes for codes inside one shop: 02, 04 and 20 to 29, and for 8 digits 0 and 2.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function is_in_store_code( $code ) {
+		$code = $this->normalize_code( $code );
+		switch ( strlen( $code ) ) {
+			case 8:
+				return in_array( $code[0], array( '0', '2' ), true );
+			case 12:
+				$code = '0' . $code;
+				break;
+			case 14:
+				$code = substr( $code, 1 );
+				break;
+		}
+		return ( 13 === strlen( $code ) && ( '2' === $code[0] || in_array( substr( $code, 0, 2 ), array( '02', '04' ), true ) ) );
+	}
+
+	/**
+	 * get_product_id_by_ean.
+	 *
+	 * Products in the trash do not count.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 *
+	 * @return  int
+	 */
+	function get_product_id_by_ean( $ean, $not_product_id = 0 ) {
+		global $wpdb;
+		return (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->prepare(
+				"SELECT p.ID
+				FROM {$wpdb->postmeta} AS pm
+				INNER JOIN {$wpdb->posts} AS p ON p.ID = pm.post_id
+				LEFT JOIN {$wpdb->posts} AS parent ON parent.ID = p.post_parent
+				WHERE pm.meta_key = %s AND pm.meta_value = %s AND p.ID != %d
+				AND p.post_type IN ( 'product', 'product_variation' ) AND p.post_status NOT IN ( 'trash', 'auto-draft' )
+				AND ( p.post_type = 'product' OR parent.post_status NOT IN ( 'trash', 'auto-draft' ) )
+				LIMIT 1",
+				$this->ean_key,
+				$ean,
+				$not_product_id
+			)
+		);
 	}
 
 	/**

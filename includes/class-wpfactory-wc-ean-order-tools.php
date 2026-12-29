@@ -87,7 +87,7 @@ class WPFactory_WC_EAN_Order_Tools {
 						?>
 						<tr>
 						<?php if ( $order ) { ?>
-							<td><strong><a href="<?php echo esc_url( admin_url( "post.php?post={$order_id}&action=edit" ) ); ?>">#<?php echo esc_html( $order->get_order_number() ); ?></a></strong></td>
+							<td><strong><a href="<?php echo esc_url( $order->get_edit_order_url() ); ?>">#<?php echo esc_html( $order->get_order_number() ); ?></a></strong></td>
 							<td><?php echo esc_html( wc_format_datetime( $order->get_date_created() ) ); ?></td>
 							<td><mark class="order-status status-<?php echo esc_attr( $order->get_status() ); ?> tips"><span><?php echo esc_html( wc_get_order_status_name( $order->get_status() ) ); ?></span></mark></td>
 							<td><?php echo wp_kses_post( wc_price( $order->get_total() ) ); ?></td>
@@ -128,6 +128,49 @@ class WPFactory_WC_EAN_Order_Tools {
 	}
 
 	/**
+	 * process_all_orders.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function process_all_orders( $tool ) {
+		$count  = 0;
+		$runner = wpfactory_wc_ean()->core->tool_runner;
+		$runner->start_undo( $tool );
+		$runner->start_recording( $tool );
+		foreach ( $this->get_orders() as $order_id ) {
+			$count += $this->process_order( $tool, $order_id );
+		}
+		$runner->stop_recording();
+		return $count;
+	}
+
+	/**
+	 * process_order.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 *
+	 * @return  int Number of changed order items.
+	 */
+	function process_order( $tool, $order_id ) {
+		if ( 'orders_add' === $tool ) {
+			// Codes that are already saved in past orders are not changed
+			return (int) wpfactory_wc_ean()->core->orders->add_ean_to_order_items_meta( $order_id, array(), null, false );
+		}
+		$count = 0;
+		$order = wc_get_order( $order_id );
+		if ( $order ) {
+			foreach ( $order->get_items() as $item_id => $item ) {
+				if ( wc_delete_order_item_meta( $item_id, wpfactory_wc_ean()->core->ean_key ) ) {
+					$count++;
+				}
+			}
+		}
+		return $count;
+	}
+
+	/**
 	 * orders_delete.
 	 *
 	 * @version 5.5.6
@@ -137,18 +180,7 @@ class WPFactory_WC_EAN_Order_Tools {
 		if ( 'yes' === get_option( 'alg_wc_ean_tool_orders_delete', 'no' ) ) {
 			update_option( 'alg_wc_ean_tool_orders_delete', 'no' );
 			if ( current_user_can( 'manage_woocommerce' ) ) {
-				$count = 0;
-				foreach ( $this->get_orders() as $order_id ) {
-					$order = wc_get_order( $order_id );
-					if ( ! $order ) {
-						continue;
-					}
-					foreach ( $order->get_items() as $item_id => $item ) {
-						if ( wc_delete_order_item_meta( $item_id, wpfactory_wc_ean()->core->ean_key ) ) {
-							$count++;
-						}
-					}
-				}
+				$count = $this->process_all_orders( 'orders_delete' );
 				if ( method_exists( 'WC_Admin_Settings', 'add_message' ) ) {
 					WC_Admin_Settings::add_message(
 						sprintf(
@@ -172,10 +204,7 @@ class WPFactory_WC_EAN_Order_Tools {
 		if ( 'yes' === get_option( 'alg_wc_ean_tool_orders_add', 'no' ) ) {
 			update_option( 'alg_wc_ean_tool_orders_add', 'no' );
 			if ( current_user_can( 'manage_woocommerce' ) ) {
-				$count = 0;
-				foreach ( $this->get_orders() as $order_id ) {
-					$count += wpfactory_wc_ean()->core->orders->add_ean_to_order_items_meta( $order_id );
-				}
+				$count = $this->process_all_orders( 'orders_add' );
 				if ( method_exists( 'WC_Admin_Settings', 'add_message' ) ) {
 					WC_Admin_Settings::add_message(
 						sprintf(

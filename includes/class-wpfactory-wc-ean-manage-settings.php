@@ -44,7 +44,14 @@ if ( ! class_exists( 'WPFactory_WC_EAN_Manage_Settings' ) ) :
 			if ( 'yes' === get_option( 'alg_wc_ean_reset_settings', 'no' ) ) {
 				update_option( 'alg_wc_ean_reset_settings', 'no' );
 				global $wpdb;
-				$deleted = $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'alg_wc_ean%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				$options = $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE 'alg\\_wc\\_ean%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				$options = array_diff( $options, array( 'alg_wc_ean_version', 'alg_wc_ean_token' ) ); // the token keeps the printed QR codes working
+				$deleted = 0;
+				foreach ( $options as $option ) {
+					if ( delete_option( $option ) ) {
+						++$deleted;
+					}
+				}
 				if ( is_callable( array( 'WC_Admin_Settings', 'add_message' ) ) ) {
 					WC_Admin_Settings::add_message(
 						sprintf(

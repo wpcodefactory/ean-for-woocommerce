@@ -81,7 +81,7 @@ class WPFactory_WC_EAN_Orders {
 	 * @todo    (feature) editable field?
 	 * @todo    (dev) `( $do_overwrite || '' === wc_get_order_item_meta( $item_id, wpfactory_wc_ean()->core->ean_key, true )`
 	 */
-	function add_ean_to_order_items_meta( $order_or_order_id ) {
+	function add_ean_to_order_items_meta( $order_or_order_id, $posted_data = array(), $order = null, $do_overwrite = true ) {
 		$count = 0;
 		$order = (
 			$order_or_order_id instanceof WC_Order ?
@@ -92,7 +92,8 @@ class WPFactory_WC_EAN_Orders {
 			foreach ( $order->get_items() as $item_id => $item ) {
 				if (
 					0 != ( $product_id = ( ! empty( $item['variation_id'] ) ? $item['variation_id'] : $item['product_id'] ) ) &&
-					'' !== ( $ean = wpfactory_wc_ean()->core->get_ean( $product_id, true ) )
+					'' !== ( $ean = wpfactory_wc_ean()->core->get_ean( $product_id, true ) ) &&
+					( $do_overwrite || '' === (string) wc_get_order_item_meta( $item_id, wpfactory_wc_ean()->core->ean_key ) )
 				) {
 					wc_update_order_item_meta( $item_id, wpfactory_wc_ean()->core->ean_key, $ean );
 					$count++;

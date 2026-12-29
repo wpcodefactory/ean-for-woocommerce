@@ -182,7 +182,8 @@ class WPFactory_WC_EAN_Edit {
 			'wpfactory-wc-ean-generate-button',
 			'wpfactoryWCEANGenerateButton',
 			array(
-				'nonce' => wp_create_nonce( 'wpfactory_wc_ean_generate_ean' ),
+				'nonce'  => wp_create_nonce( 'wpfactory_wc_ean_generate_ean' ),
+				'noCode' => __( 'There is no free code left. Check the Tools settings.', 'ean-for-woocommerce' ),
 			),
 		);
 	}
@@ -204,24 +205,23 @@ class WPFactory_WC_EAN_Edit {
 			die();
 		}
 
-		$ean = '';
+		if ( ! self::can_generate() ) {
+			die();
+		}
+
+		$product_id = intval( $_POST['product'] ?? 0 );
+		$ean        = '';
 
 		$generate_action = sanitize_text_field( wp_unslash( $_POST['generate_action'] ?? '' ) );
 		switch ( $generate_action ) {
 
 			case 'assign_from_the_list':
-				$data = get_option( 'alg_wc_ean_tool_product_assign_list', '' );
-				if ( '' !== $data ) {
-					$data = array_map( 'trim', explode( PHP_EOL, $data ) );
-					$ean  = array_shift( $data );
-					$data = ( empty( $data ) ? '' : implode( PHP_EOL, $data ) );
-					update_option( 'alg_wc_ean_tool_product_assign_list', $data );
-				}
+				$ean = wpfactory_wc_ean()->core->product_tools->take_from_list( $product_id );
 				break;
 
 			default: // 'generate'
 				$ean = wpfactory_wc_ean()->core->product_tools->generate_ean(
-					intval( $_POST['product'] ?? 0 ),
+					$product_id,
 					wpfactory_wc_ean()->core->product_tools->get_generate_data()
 				);
 
@@ -229,6 +229,20 @@ class WPFactory_WC_EAN_Edit {
 
 		echo esc_html( $ean );
 		die();
+	}
+
+	/**
+	 * can_generate.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	static function can_generate() {
+		$can_generate = (
+			current_user_can( 'edit_products' ) ||
+			( function_exists( 'wcfm_is_vendor' ) && wcfm_is_vendor() )
+		);
+		return apply_filters( 'alg_wc_ean_can_generate', $can_generate );
 	}
 
 	/**
@@ -347,9 +361,43 @@ class WPFactory_WC_EAN_Edit {
 				! empty( $_REQUEST['woocommerce_quick_edit'] )
 			)
 		) {
-			wpfactory_wc_ean()->core->set_ean( $post_id, wc_clean( wp_unslash( $_REQUEST['_wpfactory_ean_qb'] ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$this->save_ean( $post_id, wc_clean( wp_unslash( $_REQUEST['_wpfactory_ean_qb'] ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		}
 		return $post_id;
+	}
+
+	/**
+	 * save_ean.
+	 *
+	 * Keeps the old code if the new one belongs to another product, and shows why.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function save_ean( $product_id, $ean ) {
+		$core = wpfactory_wc_ean()->core;
+		if (
+			'' !== $ean &&
+			'yes' === get_option( 'alg_wc_ean_block_duplicates', WPFactory_WC_EAN::get_new_store_default() ) &&
+			(string) $core->get_ean( $product_id ) !== (string) $ean &&
+			( $other_id = $core->get_product_id_by_ean( $ean, $product_id ) ) &&
+			wp_get_post_parent_id( $product_id ) !== $other_id &&
+			wp_get_post_parent_id( $other_id ) !== $product_id
+		) {
+			if ( class_exists( 'WC_Admin_Meta_Boxes' ) ) {
+				WC_Admin_Meta_Boxes::add_error(
+					sprintf(
+						/* Translators: %1$s: Code, %2$s: Product name, %3$d: Product ID. */
+						__( 'The code %1$s is not saved: it is already used by "%2$s" (#%3$d).', 'ean-for-woocommerce' ),
+						$ean,
+						get_the_title( $other_id ),
+						$other_id
+					)
+				);
+			}
+			return false;
+		}
+		return $core->set_ean( $product_id, $ean );
 	}
 
 	/**
@@ -493,7 +541,7 @@ class WPFactory_WC_EAN_Edit {
 			) {
 				wp_die( esc_html__( 'Nonce verification failed.', 'ean-for-woocommerce' ) );
 			}
-			wpfactory_wc_ean()->core->set_ean(
+			$this->save_ean(
 				$variation_id,
 				wc_clean( wp_unslash( $_POST[ 'variable' . $key ][ $i ] ) ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			);
@@ -573,7 +621,7 @@ class WPFactory_WC_EAN_Edit {
 			) {
 				wp_die( esc_html__( 'Nonce verification failed.', 'ean-for-woocommerce' ) );
 			}
-			wpfactory_wc_ean()->core->set_ean(
+			$this->save_ean(
 				$post_id,
 				wc_clean( wp_unslash( $_POST[ wpfactory_wc_ean()->core->ean_key ] ) ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			);

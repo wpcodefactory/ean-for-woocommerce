@@ -292,6 +292,14 @@ class WPFactory_WC_EAN_Settings_General extends WPFactory_WC_EAN_Settings_Sectio
 				'checkboxgroup'     => 'end',
 			),
 			array(
+				'title'             => __( 'Admin order search', 'ean-for-woocommerce' ),
+				'desc'              => __( 'Enable', 'ean-for-woocommerce' ),
+				'desc_tip'          => __( 'Type or scan a code in the search box of the orders list to find the orders with that product.', 'ean-for-woocommerce' ),
+				'id'                => 'alg_wc_ean_backend_order_search',
+				'default'           => WPFactory_WC_EAN::get_new_store_default(),
+				'type'              => 'checkbox',
+			),
+			array(
 				'title'             => __( 'Admin products list column', 'ean-for-woocommerce' ),
 				'desc'              => __( 'Enable', 'ean-for-woocommerce' ),
 				'desc_tip'          => sprintf(
@@ -331,7 +339,7 @@ class WPFactory_WC_EAN_Settings_General extends WPFactory_WC_EAN_Settings_Sectio
 				'desc'              => __( 'Enable', 'ean-for-woocommerce' ),
 				'desc_tip'          => __( 'This will copy EAN on admin "Duplicate" product action.', 'ean-for-woocommerce' ),
 				'id'                => 'alg_wc_ean_duplicate_product',
-				'default'           => 'yes',
+				'default'           => ( 'yes' === WPFactory_WC_EAN::get_new_store_default() ? 'no' : 'yes' ),
 				'type'              => 'checkbox',
 			),
 			array(
@@ -443,6 +451,13 @@ class WPFactory_WC_EAN_Settings_General extends WPFactory_WC_EAN_Settings_Sectio
 				'id'                => 'alg_wc_ean_frontend_cart_template',
 				'default'           => wpfactory_wc_ean()->core->get_default_template(),
 				'type'              => 'textarea',
+			),
+			array(
+				'desc'              => __( 'Show in the Cart block', 'ean-for-woocommerce' ),
+				'desc_tip'          => __( 'For a cart page made with the WooCommerce Cart block. The "Cart" option above must be enabled. The block shows the title and the code, not the template.', 'ean-for-woocommerce' ),
+				'id'                => 'alg_wc_ean_frontend_cart_block',
+				'default'           => WPFactory_WC_EAN::get_new_store_default(),
+				'type'              => 'checkbox',
 			),
 			array(
 				'title'             => __( 'Checkout', 'ean-for-woocommerce' ),

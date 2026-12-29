@@ -15,6 +15,14 @@ if ( ! class_exists( 'WPFactory_WC_EAN_Settings_Print_Products' ) ) :
 class WPFactory_WC_EAN_Settings_Print_Products extends WPFactory_WC_EAN_Settings_Section {
 
 	/**
+	 * Number of pages in the list of products.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	public $num_pages = 1;
+
+	/**
 	 * Constructor.
 	 *
 	 * @version 5.5.6
@@ -32,6 +40,48 @@ class WPFactory_WC_EAN_Settings_Print_Products extends WPFactory_WC_EAN_Settings
 		add_action( 'woocommerce_settings_' . 'wpfactory_wc_ean', array( $this, 'before_table' ), 9 );
 		add_action( 'woocommerce_settings_' . 'wpfactory_wc_ean', array( $this, 'after_table' ), 11 );
 
+	}
+
+	/**
+	 * get_per_page.
+	 *
+	 * PHP reads at most 1,000 fields from a form by default, i.e., one long list could not be printed anyway.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function get_per_page() {
+		return max( 1, (int) apply_filters( 'alg_wc_ean_print_products_per_page', 500 ) );
+	}
+
+	/**
+	 * get_current_page.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function get_current_page() {
+		return ( isset( $_GET['products_page'] ) ? max( 1, absint( $_GET['products_page'] ) ) : 1 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	}
+
+	/**
+	 * output_pages.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function output_pages() {
+		if ( $this->num_pages < 2 ) {
+			return;
+		}
+		$links = paginate_links( array(
+			'base'    => add_query_arg( 'products_page', '%#%', admin_url( 'admin.php?page=wc-settings&tab=wpfactory_wc_ean&section=print_products' ) ),
+			'format'  => '',
+			'current' => $this->get_current_page(),
+			'total'   => $this->num_pages,
+		) );
+		echo '<p class="wpfean-pages">' . wp_kses_post( $links ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Each page of products is printed on its own.', 'ean-for-woocommerce' ) . '</p>';
 	}
 
 	/**
@@ -74,6 +124,7 @@ class WPFactory_WC_EAN_Settings_Print_Products extends WPFactory_WC_EAN_Settings
 		global $current_section;
 		if ( 'print_products' === $current_section ) {
 			$this->print_button();
+			$this->output_pages();
 			$GLOBALS['hide_save_button'] = true; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 		}
 	}
@@ -111,22 +162,24 @@ class WPFactory_WC_EAN_Settings_Print_Products extends WPFactory_WC_EAN_Settings
 	/**
 	 * get_settings.
 	 *
-	 * @version 5.5.5
+	 * @version 6.0.0
 	 * @since   4.3.0
-	 *
-	 * @todo    (dev) pagination
-	 * @todo    (dev) `set_transient( 'alg_wc_ean_print_products_list', $products, HOUR_IN_SECONDS )`, `get_transient( 'alg_wc_ean_print_products_list' )`?
 	 */
 	function get_settings() {
 		$settings = array();
 
 		$products = wc_get_products( array(
-			'limit'   => -1,
-			'return'  => 'ids',
-			'orderby' => 'title',
-			'order'   => 'ASC',
-			'type'    => array_merge( array_keys( wc_get_product_types() ), array( 'variation' ) ),
+			'limit'    => $this->get_per_page(),
+			'page'     => $this->get_current_page(),
+			'paginate' => true,
+			'return'   => 'ids',
+			'orderby'  => 'title',
+			'order'    => 'ASC',
+			'type'     => array_merge( array_keys( wc_get_product_types() ), array( 'variation' ) ),
 		) );
+
+		$this->num_pages = $products->max_num_pages;
+		$products        = $products->products;
 
 		$settings = array_merge( $settings, array(
 			array(

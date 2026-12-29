@@ -51,6 +51,14 @@ class WPFactory_WC_EAN_Display {
 				add_action( 'woocommerce_after_cart_item_name', array( $this, 'add_ean_cart' ) );
 			}
 
+			// Cart block
+			if (
+				'yes' === get_option( 'alg_wc_ean_frontend_cart', 'no' ) &&
+				'yes' === get_option( 'alg_wc_ean_frontend_cart_block', WPFactory_WC_EAN::get_new_store_default() )
+			) {
+				add_filter( 'woocommerce_get_item_data', array( $this, 'add_ean_cart_block' ), 10, 2 );
+			}
+
 			// Checkout
 			if ( 'yes' === get_option( 'alg_wc_ean_frontend_checkout', 'no' ) ) {
 				add_filter( 'woocommerce_get_item_data', array( $this, 'add_ean_checkout' ), 10, 2 );
@@ -456,16 +464,110 @@ class WPFactory_WC_EAN_Display {
 	}
 
 	/**
+	 * get_page_context.
+	 *
+	 * The Cart and Checkout blocks reload the items through the Store API, where `is_checkout()` and `is_cart()` do not work.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 *
+	 * @return  string `checkout`, `cart` or an empty string.
+	 */
+	function get_page_context() {
+		if ( is_checkout() ) {
+			return 'checkout';
+		}
+		if ( is_cart() ) {
+			return 'cart';
+		}
+		if ( ! $this->is_store_api_request() ) {
+			return '';
+		}
+		$referer = ( isset( $_SERVER['HTTP_REFERER'] ) ? esc_url_raw( wp_unslash( $_SERVER['HTTP_REFERER'] ) ) : '' );
+		foreach ( array( 'checkout' => wc_get_checkout_url(), 'cart' => wc_get_cart_url() ) as $context => $url ) {
+			if ( $this->is_same_page( $referer, $url ) ) {
+				return $context;
+			}
+		}
+		return '';
+	}
+
+	/**
+	 * is_store_api_request.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function is_store_api_request() {
+		if ( is_callable( array( WC(), 'is_store_api_request' ) ) ) {
+			return WC()->is_store_api_request();
+		}
+		return ( ! empty( $_SERVER['REQUEST_URI'] ) && false !== strpos( rawurldecode( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) ), '/wc/store/' ) );
+	}
+
+	/**
+	 * is_same_page.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function is_same_page( $url, $page_url ) {
+		if ( '' === $url || '' === $page_url ) {
+			return false;
+		}
+		$url      = wp_parse_url( $url );
+		$page_url = wp_parse_url( $page_url );
+		if ( empty( $url['host'] ) || empty( $page_url['host'] ) || $url['host'] !== $page_url['host'] ) {
+			return false;
+		}
+		if ( untrailingslashit( $url['path'] ?? '' ) !== untrailingslashit( $page_url['path'] ?? '' ) ) {
+			return false;
+		}
+		// Plain permalinks, e.g., `?page_id=8`
+		parse_str( $page_url['query'] ?? '', $page_query );
+		parse_str( $url['query'] ?? '', $query );
+		return ( empty( $page_query['page_id'] ) || ( $query['page_id'] ?? '' ) === $page_query['page_id'] );
+	}
+
+	/**
 	 * add_ean_checkout.
 	 *
 	 * @version 5.5.6
 	 * @since   4.8.6
 	 */
 	function add_ean_checkout( $item_data, $cart_item ) {
-		if ( ! is_checkout() ) {
+		if ( 'checkout' !== $this->get_page_context() ) {
 			return $item_data;
 		}
 
+		return $this->add_ean_item_data( $item_data, $cart_item );
+	}
+
+	/**
+	 * add_ean_cart_block.
+	 *
+	 * The Cart block does not use the template of the classic cart.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function add_ean_cart_block( $item_data, $cart_item ) {
+		if (
+			'cart' !== $this->get_page_context() ||
+			! has_block( 'woocommerce/cart', wc_get_page_id( 'cart' ) )
+		) {
+			return $item_data;
+		}
+		return $this->add_ean_item_data( $item_data, $cart_item );
+	}
+
+	/**
+	 * add_ean_item_data.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function add_ean_item_data( $item_data, $cart_item ) {
 		$product_id = ( ! empty( $cart_item['variation_id'] ) ? $cart_item['variation_id'] : $cart_item['product_id'] );
 		if ( $ean = wpfactory_wc_ean()->core->get_ean( $product_id ) ) {
 			$item_data[] = array(

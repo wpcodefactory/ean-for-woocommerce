@@ -56,12 +56,120 @@ class WPFactory_WC_EAN_Search {
 
 		}
 
+		// Orders
+		if ( is_admin() && 'yes' === get_option( 'alg_wc_ean_backend_order_search', WPFactory_WC_EAN::get_new_store_default() ) ) {
+			add_filter( 'woocommerce_hpos_admin_search_filters', array( $this, 'add_order_search_filter' ) );
+			add_filter( 'woocommerce_hpos_generate_where_for_search_filter', array( $this, 'order_search_filter_where' ), 10, 3 );
+			add_filter( 'woocommerce_orders_table_query_clauses', array( $this, 'order_search_clauses' ), 10, 2 );
+			add_filter( 'woocommerce_shop_order_search_results', array( $this, 'order_search_results' ), 10, 2 );
+		}
+
 		// "Flatsome" theme
 		if ( 'yes' === get_option( 'alg_wc_ean_frontend_search', 'yes' ) && 'yes' === get_option( 'alg_wc_ean_frontend_search_ajax_flatsome', 'no' ) ) {
 			add_filter( 'theme_mod_search_by_sku',       array( $this, 'flatsome_search_ajax_mod' ),  PHP_INT_MAX );
 			add_filter( 'flatsome_ajax_search_function', array( $this, 'flatsome_search_ajax_func' ), PHP_INT_MAX, 4 );
 		}
 
+	}
+
+	/**
+	 * get_order_ids_by_ean.
+	 *
+	 * Orders with the code saved in an item, and orders with a product that has the code now.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function get_order_ids_by_ean( $ean ) {
+		global $wpdb;
+		$ean = trim( (string) $ean );
+		if ( '' === $ean ) {
+			return array();
+		}
+		$key         = wpfactory_wc_ean()->core->ean_key;
+		$where       = $wpdb->prepare( '( meta.meta_key = %s AND meta.meta_value = %s )', $key, $ean );
+		$product_ids = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value = %s LIMIT 100", $key, $ean ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		if ( $product_ids ) {
+			$where .= " OR ( meta.meta_key IN ( '_product_id', '_variation_id' ) AND meta.meta_value IN ( '" . implode( "', '", $product_ids ) . "' ) )";
+		}
+		return array_map(
+			'intval',
+			$wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				"SELECT DISTINCT items.order_id
+				FROM {$wpdb->prefix}woocommerce_order_items AS items
+				INNER JOIN {$wpdb->prefix}woocommerce_order_itemmeta AS meta ON meta.order_item_id = items.order_item_id
+				WHERE {$where}
+				ORDER BY items.order_id DESC
+				LIMIT 5000" // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			)
+		);
+	}
+
+	/**
+	 * add_order_search_filter.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function add_order_search_filter( $filters ) {
+		$filters['wpfactory_wc_ean'] = get_option( 'alg_wc_ean_title', __( 'EAN', 'ean-for-woocommerce' ) );
+		return $filters;
+	}
+
+	/**
+	 * order_search_filter_where.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function order_search_filter_where( $where, $search_term, $search_filter ) {
+		if ( 'wpfactory_wc_ean' !== $search_filter ) {
+			return $where;
+		}
+		global $wpdb;
+		$order_ids = $this->get_order_ids_by_ean( $search_term );
+		return ( $order_ids ? "`{$wpdb->prefix}wc_orders`.id IN ( " . implode( ', ', $order_ids ) . ' )' : '1 = 0' );
+	}
+
+	/**
+	 * order_search_clauses.
+	 *
+	 * Adds the orders to the "All" search. WooCommerce has no filter for it, so they are added next to its email condition.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function order_search_clauses( $clauses, $query ) {
+		global $wpdb;
+		$search_term = (string) $query->get( 's' );
+		if (
+			'' === $search_term || empty( $clauses['where'] ) ||
+			! in_array( (string) $query->get( 'search_filter' ), array( '', 'all' ), true )
+		) {
+			return $clauses;
+		}
+		$condition = $wpdb->prepare( "`{$wpdb->prefix}wc_orders`.billing_email LIKE %s", $wpdb->esc_like( $search_term ) . '%' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		if ( false === strpos( $clauses['where'], $condition ) || ! ( $order_ids = $this->get_order_ids_by_ean( $search_term ) ) ) {
+			return $clauses;
+		}
+		$clauses['where'] = str_replace(
+			$condition,
+			$condition . " OR `{$wpdb->prefix}wc_orders`.id IN ( " . implode( ', ', $order_ids ) . ' )',
+			$clauses['where']
+		);
+		return $clauses;
+	}
+
+	/**
+	 * order_search_results.
+	 *
+	 * Orders in the old storage.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	function order_search_results( $order_ids, $search_term ) {
+		return array_unique( array_merge( (array) $order_ids, $this->get_order_ids_by_ean( $search_term ) ) );
 	}
 
 	/**
@@ -256,43 +364,84 @@ class WPFactory_WC_EAN_Search {
 
 		// Pre-check
 		if (
-			! isset( $wp_query->query['s'] ) ||
+			! isset( $wp_query->query['s'] ) || ! is_scalar( $wp_query->query['s'] ) || '' === trim( (string) $wp_query->query['s'] ) ||
 			! isset( $wp_query->query['post_type'] ) || ! in_array( 'product', (array) $wp_query->query['post_type'] ) ||
+			$wp_query->get( 'alg_wc_ean_names_only' ) ||
 			! apply_filters( 'alg_wc_ean_search', true, $wp_query, $key )
 		) {
 			return;
 		}
 
-		// Get `$posts`
+		// Get product IDs
 		global $wpdb;
-		$posts = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$found = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
-				"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value LIKE %s",
+				"SELECT p.ID, p.post_parent, p.post_type
+				FROM {$wpdb->postmeta} AS pm
+				INNER JOIN {$wpdb->posts} AS p ON p.ID = pm.post_id
+				WHERE pm.meta_key = %s AND pm.meta_value LIKE %s",
 				$key,
-				'%' . $wpdb->esc_like( $wp_query->query['s'] ) . '%'
+				'%' . $wpdb->esc_like( trim( (string) $wp_query->query['s'] ) ) . '%'
 			)
 		);
-		if ( ! $posts ) {
+		if ( ! $found ) {
 			return;
 		}
-
-		// Unset `s`
-		unset( $wp_query->query['s'] );
-		unset( $wp_query->query_vars['s'] );
-
-		// Set `post__in`
-		$wp_query->query['post__in'] = array();
-		foreach ( $posts as $id ) {
-			if ( ( $post = get_post( $id ) ) ) {
-				if ( 'product_variation' == $post->post_type ) {
-					$wp_query->query['post__in'][]      = $post->post_parent;
-					$wp_query->query_vars['post__in'][] = $post->post_parent;
-				} else {
-					$wp_query->query_vars['post__in'][] = $post->ID;
-				}
-			}
+		$ids = array();
+		foreach ( $found as $post ) {
+			$ids[] = (int) ( 'product_variation' === $post->post_type ? $post->post_parent : $post->ID );
 		}
 
+		// Add the products to the products that are found by name
+		$ids = array_merge( $ids, (array) $wp_query->get( 'wpfactory_wc_ean_ids', array() ) );
+		$ids = array_values( array_unique( array_filter( $ids ) ) );
+		$wp_query->set( 'wpfactory_wc_ean_ids', $ids );
+		if ( ! has_filter( 'posts_search', array( __CLASS__, 'posts_search' ) ) ) {
+			add_filter( 'posts_search', array( __CLASS__, 'posts_search' ), PHP_INT_MAX, 2 );
+		}
+
+		// Queries that do not run filters, e.g., `get_posts()`
+		if ( $wp_query->get( 'suppress_filters' ) ) {
+			$name_query = new WP_Query();
+			$names      = $name_query->query(
+				array(
+					's'                      => $wp_query->query['s'],
+					'post_type'              => 'product',
+					'post_status'            => 'any',
+					'posts_per_page'         => -1,
+					'fields'                 => 'ids',
+					'alg_wc_ean_names_only'  => true,
+					'no_found_rows'          => true,
+					'update_post_meta_cache' => false,
+					'update_post_term_cache' => false,
+				)
+			);
+			$post__in   = array_values( array_unique( array_merge( $ids, array_map( 'intval', $names ) ) ) );
+			$old        = array_filter( (array) $wp_query->get( 'post__in' ) );
+			if ( ! empty( $old ) ) {
+				$post__in = array_values( array_intersect( $post__in, array_map( 'intval', $old ) ) );
+			}
+			unset( $wp_query->query['s'] );
+			unset( $wp_query->query_vars['s'] );
+			$wp_query->query['post__in'] = ( ! empty( $post__in ) ? $post__in : array( 0 ) );
+			$wp_query->set( 'post__in', $wp_query->query['post__in'] );
+		}
+
+	}
+
+	/**
+	 * posts_search.
+	 *
+	 * @version 6.0.0
+	 * @since   6.0.0
+	 */
+	static function posts_search( $search, $wp_query ) {
+		global $wpdb;
+		$ids = array_filter( array_map( 'absint', (array) $wp_query->get( 'wpfactory_wc_ean_ids', array() ) ) );
+		if ( empty( $ids ) || '' === trim( (string) $search ) ) {
+			return $search;
+		}
+		return " AND ( ( 1=1 {$search} ) OR {$wpdb->posts}.ID IN (" . implode( ',', $ids ) . ') ) ';
 	}
 
 }

@@ -124,7 +124,7 @@ class WPFactory_WC_EAN_Settings_Tools extends WPFactory_WC_EAN_Settings_Section 
 				'desc'     => (
 					sprintf(
 						/* Translators: %s: Dashicon. */
-						__( 'Check the %s box and "Save changes" to run the tool. Please note that there is no undo for these tools.', 'ean-for-woocommerce' ),
+						__( 'Check the %s box and "Save changes" to run the tool. To see first what will change, use "Run a tool" above.', 'ean-for-woocommerce' ),
 						'<span class="dashicons dashicons-admin-generic"></span>'
 					) . '<br><br>' .
 					sprintf(
@@ -179,7 +179,7 @@ class WPFactory_WC_EAN_Settings_Tools extends WPFactory_WC_EAN_Settings_Section 
 				'custom_attributes' => array( 'min' => 0, 'max' => 999 ),
 			),
 			array(
-				'desc'     => __( 'County prefix (to)', 'ean-for-woocommerce' ) . ' (' . __( 'optional', 'ean-for-woocommerce' ) . ')',
+				'desc'     => __( 'Country prefix (to)', 'ean-for-woocommerce' ) . ' (' . __( 'optional', 'ean-for-woocommerce' ) . ')',
 				'desc_tip' => sprintf(
 					/* Translators: %1$s: Prefix from, %2$s: Prefix to. */
 					__( 'If set, prefix will be generated randomly between "%1$s" and "%2$s" values.', 'ean-for-woocommerce' ),
@@ -192,8 +192,8 @@ class WPFactory_WC_EAN_Settings_Tools extends WPFactory_WC_EAN_Settings_Section 
 				'custom_attributes' => array( 'min' => 0, 'max' => 999 ),
 			),
 			array(
-				'desc'     => __( 'County prefix length', 'ean-for-woocommerce' ),
-				'desc_tip' => __( 'For EAN-8 type only. County prefix length for other types will always be 3.', 'ean-for-woocommerce' ),
+				'desc'     => __( 'Country prefix length', 'ean-for-woocommerce' ),
+				'desc_tip' => __( 'For EAN-8 type only. Country prefix length for other types will always be 3.', 'ean-for-woocommerce' ),
 				'id'       => 'alg_wc_ean_tool_product_generate[prefix_length]',
 				'default'  => 3,
 				'type'     => 'number',

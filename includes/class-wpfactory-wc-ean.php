@@ -282,6 +282,8 @@ if ( ! class_exists( 'WPFactory_WC_EAN' ) ) :
 		 * @since   1.0.0
 		 */
 		public function version_updated() {
+			$this->maybe_mark_new_store();
+
 			update_option( 'alg_wc_ean_version', $this->version );
 
 			/**
@@ -305,6 +307,39 @@ if ( ! class_exists( 'WPFactory_WC_EAN' ) ) :
 				}
 				delete_option( 'alg_wc_ean_tool_product_generate_on' );
 			}
+		}
+
+		/**
+		 * Mark a new store.
+		 *
+		 * New options are on in a new store, and off in a store that already used the plugin.
+		 *
+		 * @version 6.0.0
+		 * @since   6.0.0
+		 */
+		public function maybe_mark_new_store() {
+			if ( false !== get_option( 'wpfactory_wc_ean_new_store', false ) ) {
+				return;
+			}
+			global $wpdb;
+			$is_used = (
+				'' !== get_option( 'alg_wc_ean_version', '' ) ||
+				$wpdb->get_var( "SELECT option_id FROM {$wpdb->options} WHERE option_name LIKE 'alg\\_wc\\_ean%' LIMIT 1" ) || // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				$wpdb->get_var( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key = '_alg_ean' LIMIT 1" ) // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			);
+			update_option( 'wpfactory_wc_ean_new_store', ( $is_used ? 'no' : 'yes' ) );
+		}
+
+		/**
+		 * Get the default value of the options that are new in version 6.0.0.
+		 *
+		 * @version 6.0.0
+		 * @since   6.0.0
+		 *
+		 * @return string
+		 */
+		public static function get_new_store_default() {
+			return ( 'yes' === get_option( 'wpfactory_wc_ean_new_store', 'no' ) ? 'yes' : 'no' );
 		}
 
 		/**

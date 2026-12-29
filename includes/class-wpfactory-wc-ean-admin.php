@@ -29,7 +29,7 @@ if ( ! class_exists( 'WPFactory_WC_EAN_Admin' ) ) :
 		 * @since   3.6.0
 		 */
 		public function __construct() {
-			if ( 'no' === get_option( 'alg_wc_ean_duplicate_product', 'yes' ) ) {
+			if ( 'no' === get_option( 'alg_wc_ean_duplicate_product', ( 'yes' === WPFactory_WC_EAN::get_new_store_default() ? 'no' : 'yes' ) ) ) {
 				add_filter(
 					'woocommerce_duplicate_product_exclude_meta',
 					array( $this, 'duplicate_product_exclude_meta' )

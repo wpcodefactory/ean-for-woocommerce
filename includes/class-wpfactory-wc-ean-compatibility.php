@@ -758,7 +758,10 @@ if ( ! class_exists( 'WPFactory_WC_EAN_Compatibility' ) ) :
 		 * @todo (v5.5.5) Check if it's a WCFM page(s).
 		 */
 		public function wcfm_generate_button_script_and_style() {
-			if ( 'no' === get_option( 'alg_wc_ean_wcfm_add_generate_button', 'no' ) ) {
+			if (
+				'no' === get_option( 'alg_wc_ean_wcfm_add_generate_button', 'no' ) ||
+				! WPFactory_WC_EAN_Edit::can_generate()
+			) {
 				return;
 			}
 
@@ -776,7 +779,8 @@ if ( ! class_exists( 'WPFactory_WC_EAN_Compatibility' ) ) :
 				'wpfactory-wc-ean-generate-button',
 				'wpfactoryWCEANGenerateButton',
 				array(
-					'nonce' => wp_create_nonce( 'wpfactory_wc_ean_generate_ean' ),
+					'nonce'  => wp_create_nonce( 'wpfactory_wc_ean_generate_ean' ),
+					'noCode' => __( 'There is no free code left. Check the Tools settings.', 'ean-for-woocommerce' ),
 				),
 			);
 
@@ -896,7 +900,10 @@ if ( ! class_exists( 'WPFactory_WC_EAN_Compatibility' ) ) :
 		 * @todo (dev) Merge with `WPFactory_WC_EAN_Edit::get_generate_button()`?
 		 */
 		public function wcfm_variation_generate_button_script() {
-			if ( 'no' === get_option( 'alg_wc_ean_wcfm_add_generate_button', 'no' ) ) {
+			if (
+				'no' === get_option( 'alg_wc_ean_wcfm_add_generate_button', 'no' ) ||
+				! WPFactory_WC_EAN_Edit::can_generate()
+			) {
 				return;
 			}
 
