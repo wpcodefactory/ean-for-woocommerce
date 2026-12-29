@@ -425,6 +425,7 @@ class WPFactory_WC_EAN_Shortcodes {
 				$product_id = $product_parent_id;
 			}
 			if ( $product = wc_get_product( $product_id ) ) {
+				$img_url = '';
 				if ( ( $img_id = $product->get_image_id() ) && ( $img_url = wp_get_attachment_image_src( $img_id, $atts['size'] ) ) ) {
 					$img_url = $img_url[0];
 				}
