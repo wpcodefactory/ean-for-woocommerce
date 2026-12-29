@@ -54,6 +54,18 @@ Improve search engine visibility and product categorization by including EANs in
 
 Enhance order processing and administrative tasks by displaying EANs alongside product details in order items and admin lists.
 
+### 🚀 Keep EAN and the WooCommerce GTIN field the same ###
+
+WooCommerce has its own "GTIN, UPC, EAN, or ISBN" field. Keep both fields in sync, or copy all codes from one to the other with one click.
+
+### 🚀 Check your codes ###
+
+See which products have no code, an invalid code, a code that another product already uses, or a code that is for use inside a shop only.
+
+### 🚀 Safer tools ###
+
+See first how many products a tool will change, run it in small steps, and undo the last run.
+
 ### 🚀 Efficient export/import & quick edit ###
 
 Streamline inventory management with efficient export/import functionalities, enabling seamless transfer of EAN data, while quick edit options empower swift modifications for increased productivity.
@@ -76,7 +88,7 @@ The plugin has tools that will help you generate, copy, assign and delete EANs i
 * **Delete** EANs for all products at once.
 * **Copy** EANs **to** product **SKU** or product **attribute**.
 * **Add** or **delete** EANs for all **orders** at once.
-* **Search orders** by EAN.
+* **Search orders** by EAN, also in the orders list.
 
 ### 🤝 Compatibility ###
 
@@ -111,6 +123,10 @@ Automatically create and showcase barcode images for products, enhancing visual 
 ### 🏆 Print multiple EANs & barcodes to PDF ###
 
 Simplify offline operations by printing multiple EANs and corresponding barcodes to PDF files, facilitating convenient access to product information and barcode scanning.
+
+### 🏆 Print labels on sheets and rolls ###
+
+Choose an Avery sheet, plain A4 paper, a Dymo or Zebra roll or your own size, see the label before you print it, and print labels for products or for a whole order.
 
 ### 🏆 Add multiple extra fields to each Product ###
 
@@ -192,6 +208,24 @@ Once activated, access the plugin's settings by navigating to the "WPFactory" me
 5. EAN for WooCommerce - Tools
 
 == Changelog ==
+
+= 6.0.0 - 29/12/2026 =
+* Dev - New settings design: tabs in a header bar, cards, switches and a Save button that stays in view.
+* Dev - General - WooCommerce GTIN - "Keep both the same" option and two copy tools added: the EAN field and the WooCommerce "GTIN, UPC, EAN, or ISBN" field stay in sync. On in new stores, off in existing stores.
+* Dev - Tools - Code Check - Report of missing, invalid, repeated and in-store codes added, with a link to these products in the products list.
+* Dev - Tools - Code Check - "One code, one product", "Only valid codes for Google" and "Copied products" options added.
+* Dev - Tools - "Run a tool" added: see how many products will change, run the tool in small steps, and undo the last run.
+* Dev - General - "Admin order search" option added: find orders by EAN in the orders list.
+* Dev - General - Cart - "Show in the Cart block" option added.
+* Fix - Product Tools - Generate - The same code was given to more than one product, for example with EAN-8 or with a long seed prefix. Codes that are already saved do not change.
+* Fix - Search - Products found by name disappeared from the results when another product had an EAN with the same text. The same for an empty search.
+* Fix - Checkout block - EAN disappeared after the address was filled in.
+* Fix - Product Tools - Assign from the list - A code could be assigned twice when the tool was stopped. Opening "Add new product" no longer takes a code from the list.
+* Fix - Product Tools - Copy to SKU - SKU was not saved in the WooCommerce lookup table, and SKUs of other products were not checked.
+* Fix - Order Tools - Add - Codes that are already saved in orders are no longer overwritten.
+* Fix - Generate button and product meta shortcode - User permissions are checked.
+* Fix - Shortcodes - Product image - PHP warning for products without an image.
+* Fix - Saved message is shown in all sections.
 
 = 5.6.1 - 19/11/2026 =
 * Dev - Coding standards improved.

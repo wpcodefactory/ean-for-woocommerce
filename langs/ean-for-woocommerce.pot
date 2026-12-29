@@ -3,41 +3,42 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: EAN Barcode Generator for WooCommerce: UPC, ISBN & GTIN Inventory 5.6.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ean-for-woocommerce\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Report-Msgid-Bugs-To: https://wpfactory.com/\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-19T09:57:32+00:00\n"
+"POT-Creation-Date: 2026-12-29T10:59:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: ean-for-woocommerce\n"
 
-#. Plugin Name of the plugin
-#: ean-for-woocommerce.php
-#: includes/class-wpfactory-wc-ean.php:254
-msgid "EAN Barcode Generator for WooCommerce: UPC, ISBN & GTIN Inventory"
+#: includes/class-wpfactory-wc-ean-code-check.php:54
+msgid "No code"
 msgstr ""
 
-#. Plugin URI of the plugin
-#: ean-for-woocommerce.php
-msgid "https://wpfactory.com/item/ean-for-woocommerce/"
+#: includes/class-wpfactory-wc-ean-code-check.php:55
+msgid "Invalid code"
 msgstr ""
 
-#. Description of the plugin
-#: ean-for-woocommerce.php
-msgid "Manage product GTIN (EAN, UPC, ISBN, etc.) in WooCommerce. Beautifully."
+#: includes/class-wpfactory-wc-ean-code-check.php:56
+msgid "Used more than once"
 msgstr ""
 
-#. Author of the plugin
-#: ean-for-woocommerce.php
-msgid "WPFactory"
+#: includes/class-wpfactory-wc-ean-code-check.php:57
+msgid "In-store code"
 msgstr ""
 
-#. Author URI of the plugin
-#: ean-for-woocommerce.php
-msgid "https://wpfactory.com"
+#: includes/class-wpfactory-wc-ean-code-check.php:58
+msgid "Different in WooCommerce"
+msgstr ""
+
+#. Translators: %s: Problem, e.g., "Invalid code".
+#: includes/class-wpfactory-wc-ean-code-check.php:238
+msgid "Products from the code check: %s."
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-code-check.php:241
+msgid "Show all products"
 msgstr ""
 
 #: includes/class-wpfactory-wc-ean-compatibility.php:377
@@ -45,28 +46,33 @@ msgstr ""
 msgid "EAN:"
 msgstr ""
 
+#. Translators: %s: EAN title.
+#. Translators: %s: Title.
+#. Translators: %1$s: Column title, %2$s: Admin product list link.
 #: includes/class-wpfactory-wc-ean-compatibility.php:399
 #: includes/class-wpfactory-wc-ean-compatibility.php:456
 #: includes/class-wpfactory-wc-ean-compatibility.php:579
 #: includes/class-wpfactory-wc-ean-compatibility.php:602
 #: includes/class-wpfactory-wc-ean-compatibility.php:634
 #: includes/class-wpfactory-wc-ean-compatibility.php:690
-#: includes/class-wpfactory-wc-ean-compatibility.php:832
-#: includes/class-wpfactory-wc-ean-compatibility.php:915
-#: includes/class-wpfactory-wc-ean-compatibility.php:944
-#: includes/class-wpfactory-wc-ean-compatibility.php:1023
-#: includes/class-wpfactory-wc-ean-compatibility.php:1088
-#: includes/class-wpfactory-wc-ean-core.php:182
-#: includes/class-wpfactory-wc-ean-display.php:203
-#: includes/class-wpfactory-wc-ean-display.php:209
-#: includes/class-wpfactory-wc-ean-display.php:472
-#: includes/class-wpfactory-wc-ean-edit.php:255
-#: includes/class-wpfactory-wc-ean-edit.php:305
-#: includes/class-wpfactory-wc-ean-edit.php:457
-#: includes/class-wpfactory-wc-ean-edit.php:536
+#: includes/class-wpfactory-wc-ean-compatibility.php:836
+#: includes/class-wpfactory-wc-ean-compatibility.php:922
+#: includes/class-wpfactory-wc-ean-compatibility.php:951
+#: includes/class-wpfactory-wc-ean-compatibility.php:1030
+#: includes/class-wpfactory-wc-ean-compatibility.php:1095
+#: includes/class-wpfactory-wc-ean-core.php:206
+#: includes/class-wpfactory-wc-ean-display.php:211
+#: includes/class-wpfactory-wc-ean-display.php:217
+#: includes/class-wpfactory-wc-ean-display.php:574
+#: includes/class-wpfactory-wc-ean-edit.php:269
+#: includes/class-wpfactory-wc-ean-edit.php:319
+#: includes/class-wpfactory-wc-ean-edit.php:505
+#: includes/class-wpfactory-wc-ean-edit.php:584
 #: includes/class-wpfactory-wc-ean-orders.php:52
 #: includes/class-wpfactory-wc-ean-product-block-editor.php:77
+#: includes/class-wpfactory-wc-ean-search.php:115
 #: includes/class-wpfactory-wc-ean.php:252
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:151
 #: includes/settings/class-wpfactory-wc-ean-settings-compatibility.php:164
 #: includes/settings/class-wpfactory-wc-ean-settings-compatibility.php:235
 #: includes/settings/class-wpfactory-wc-ean-settings-compatibility.php:310
@@ -75,86 +81,95 @@ msgstr ""
 #: includes/settings/class-wpfactory-wc-ean-settings-general.php:148
 #: includes/settings/class-wpfactory-wc-ean-settings-general.php:189
 #: includes/settings/class-wpfactory-wc-ean-settings-general.php:259
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:300
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:308
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:311
 #: includes/settings/class-wpfactory-wc-ean-settings.php:28
+#: includes/settings/class-wpfactory-wc-ean-settings.php:205
 msgid "EAN"
 msgstr ""
 
 #: includes/class-wpfactory-wc-ean-compatibility.php:705
-#: includes/class-wpfactory-wc-ean-compatibility.php:841
+#: includes/class-wpfactory-wc-ean-compatibility.php:845
 #: includes/settings/class-wpfactory-wc-ean-settings-compatibility.php:367
 msgid "The International Article Number (also known as European Article Number or EAN) is a standard describing a barcode symbology and numbering system used in global trade to identify a specific retail product type, in a specific packaging configuration, from a specific manufacturer."
 msgstr ""
 
 #: includes/class-wpfactory-wc-ean-compatibility.php:711
-#: includes/class-wpfactory-wc-ean-compatibility.php:847
-#: includes/class-wpfactory-wc-ean-compatibility.php:1027
+#: includes/class-wpfactory-wc-ean-compatibility.php:851
+#: includes/class-wpfactory-wc-ean-compatibility.php:1034
 #: includes/settings/class-wpfactory-wc-ean-settings-compatibility.php:316
 #: includes/settings/class-wpfactory-wc-ean-settings-compatibility.php:361
 msgid "Product EAN..."
 msgstr ""
 
+#: includes/class-wpfactory-wc-ean-compatibility.php:783
+#: includes/class-wpfactory-wc-ean-edit.php:186
+msgid "There is no free code left. Check the Tools settings."
+msgstr ""
+
 #. Translators: %s: EAN title.
-#: includes/class-wpfactory-wc-ean-compatibility.php:914
-#: includes/class-wpfactory-wc-ean-edit.php:250
+#: includes/class-wpfactory-wc-ean-compatibility.php:921
+#: includes/class-wpfactory-wc-ean-edit.php:264
 msgid "Generate %s"
 msgstr ""
 
 #. Translators: %s: EAN.
-#: includes/class-wpfactory-wc-ean-compatibility.php:1116
-#: includes/class-wpfactory-wc-ean-search.php:226
+#: includes/class-wpfactory-wc-ean-compatibility.php:1123
+#: includes/class-wpfactory-wc-ean-search.php:334
 msgid "EAN: %s"
 msgstr ""
 
 #. Translators: %s: EAN title.
-#: includes/class-wpfactory-wc-ean-edit.php:245
+#: includes/class-wpfactory-wc-ean-edit.php:259
 msgid "Assign %s from the list"
 msgstr ""
 
-#: includes/class-wpfactory-wc-ean-edit.php:301
+#: includes/class-wpfactory-wc-ean-edit.php:315
 msgid "- No change -"
 msgstr ""
 
-#: includes/class-wpfactory-wc-ean-edit.php:367
-#: includes/class-wpfactory-wc-ean-shortcodes.php:675
+#. Translators: %1$s: Code, %2$s: Product name, %3$d: Product ID.
+#: includes/class-wpfactory-wc-ean-edit.php:391
+msgid "The code %1$s is not saved: it is already used by \"%2$s\" (#%3$d)."
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-edit.php:415
+#: includes/class-wpfactory-wc-ean-shortcodes.php:703
 msgid "Valid EAN"
 msgstr ""
 
-#: includes/class-wpfactory-wc-ean-edit.php:368
-#: includes/class-wpfactory-wc-ean-shortcodes.php:676
+#: includes/class-wpfactory-wc-ean-edit.php:416
+#: includes/class-wpfactory-wc-ean-shortcodes.php:704
 msgid "Invalid EAN"
 msgstr ""
 
-#: includes/class-wpfactory-wc-ean-edit.php:372
-#: includes/class-wpfactory-wc-ean-shortcodes.php:643
+#: includes/class-wpfactory-wc-ean-edit.php:420
+#: includes/class-wpfactory-wc-ean-shortcodes.php:671
 msgid "Unique EAN"
 msgstr ""
 
-#: includes/class-wpfactory-wc-ean-edit.php:373
-#: includes/class-wpfactory-wc-ean-shortcodes.php:644
+#: includes/class-wpfactory-wc-ean-edit.php:421
+#: includes/class-wpfactory-wc-ean-shortcodes.php:672
 msgid "Duplicated EAN"
 msgstr ""
 
-#: includes/class-wpfactory-wc-ean-edit.php:494
-#: includes/class-wpfactory-wc-ean-edit.php:574
-#: includes/pro/class-wpfactory-wc-ean-extra-fields.php:259
-#: includes/pro/class-wpfactory-wc-ean-extra-fields.php:319
+#: includes/class-wpfactory-wc-ean-edit.php:542
+#: includes/class-wpfactory-wc-ean-edit.php:622
 msgid "Nonce verification failed."
 msgstr ""
 
 #. Translators: %s: Number of options.
-#: includes/class-wpfactory-wc-ean-manage-settings.php:52
+#: includes/class-wpfactory-wc-ean-manage-settings.php:59
 msgid "Settings reset: %d option(s) deleted."
 msgstr ""
 
 #. Translators: %s: Number of options.
-#: includes/class-wpfactory-wc-ean-manage-settings.php:106
+#: includes/class-wpfactory-wc-ean-manage-settings.php:113
 msgid "Settings imported: %d option(s) updated."
 msgstr ""
 
 #. Translators: %s: Error message.
-#: includes/class-wpfactory-wc-ean-manage-settings.php:115
+#: includes/class-wpfactory-wc-ean-manage-settings.php:122
 msgid "Import file error: %s"
 msgstr ""
 
@@ -188,72 +203,301 @@ msgid "No orders found"
 msgstr ""
 
 #. Translators: %s: Number of items.
-#: includes/class-wpfactory-wc-ean-order-tools.php:156
+#: includes/class-wpfactory-wc-ean-order-tools.php:188
 msgid "EAN deleted for %s order items."
 msgstr ""
 
 #. Translators: %s: Number of items.
-#: includes/class-wpfactory-wc-ean-order-tools.php:183
+#: includes/class-wpfactory-wc-ean-order-tools.php:212
 msgid "EAN added for %s order items."
 msgstr ""
 
-#: includes/class-wpfactory-wc-ean-product-tools.php:100
+#: includes/class-wpfactory-wc-ean-product-tools.php:122
 msgid "Are you sure?"
 msgstr ""
 
-#: includes/class-wpfactory-wc-ean-product-tools.php:269
+#: includes/class-wpfactory-wc-ean-product-tools.php:295
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:485
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:496
 msgid "Generate EAN"
 msgstr ""
 
-#: includes/class-wpfactory-wc-ean-product-tools.php:270
+#: includes/class-wpfactory-wc-ean-product-tools.php:296
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:486
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:497
 msgid "Delete EAN"
 msgstr ""
 
 #. Translators: %s: Number of products.
-#: includes/class-wpfactory-wc-ean-product-tools.php:397
+#: includes/class-wpfactory-wc-ean-product-tools.php:427
 msgid "EAN deleted for %s products."
 msgstr ""
 
-#: includes/class-wpfactory-wc-ean-product-tools.php:668
-#: includes/class-wpfactory-wc-ean-product-tools.php:699
+#: includes/class-wpfactory-wc-ean-product-tools.php:751
+#: includes/class-wpfactory-wc-ean-product-tools.php:783
 msgid "Please set the \"Meta key\" option."
 msgstr ""
 
-#: includes/class-wpfactory-wc-ean-product-tools.php:675
+#: includes/class-wpfactory-wc-ean-product-tools.php:758
 msgid "Please set the \"Product attribute\" option."
 msgstr ""
 
-#: includes/class-wpfactory-wc-ean-product-tools.php:679
+#: includes/class-wpfactory-wc-ean-product-tools.php:762
 msgid "Please set the \"Custom product attribute\" option."
 msgstr ""
 
-#: includes/class-wpfactory-wc-ean-product-tools.php:688
+#: includes/class-wpfactory-wc-ean-product-tools.php:771
 msgid "Please set the \"List\" option."
 msgstr ""
 
 #. Translators: %1$s: Number of products, %2$s: Total number of products.
-#: includes/class-wpfactory-wc-ean-product-tools.php:815
+#: includes/class-wpfactory-wc-ean-product-tools.php:956
 msgid "EAN generated for %1$s products (%2$s total products)."
 msgstr ""
 
 #. Translators: %1$s: Number of products, %2$s: Total number of products.
-#: includes/class-wpfactory-wc-ean-product-tools.php:819
+#: includes/class-wpfactory-wc-ean-product-tools.php:960
 msgid "EAN assigned for %1$s products (%2$s total products)."
 msgstr ""
 
 #. Translators: %1$s: Number of products, %2$s: Total number of products.
-#: includes/class-wpfactory-wc-ean-product-tools.php:823
+#: includes/class-wpfactory-wc-ean-product-tools.php:964
 msgid "%1$s products without EAN (%2$s total products)."
 msgstr ""
 
 #. Translators: %1$s: Number of products, %2$s: Total number of products.
-#: includes/class-wpfactory-wc-ean-product-tools.php:827
+#: includes/class-wpfactory-wc-ean-product-tools.php:968
 msgid "EAN copied for %1$s products (%2$s total products)."
 msgstr ""
+
+#. Translators: %s: Number of products.
+#: includes/class-wpfactory-wc-ean-product-tools.php:1327
+msgid "%s product got no code: there are no free codes left for these settings. Use a longer code type or a shorter manufacturer code."
+msgid_plural "%s products got no code: there are no free codes left for these settings. Use a longer code type or a shorter manufacturer code."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:64
+msgid "Something went wrong. Reload the page and try again."
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:65
+msgid "Stopped. What is done so far can be undone."
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:66
+msgid "Working..."
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:79
+msgid "Add codes to past orders"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:80
+msgid "Delete codes from past orders"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:84
+msgid "Generate codes"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:85
+msgid "Assign codes from the list"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:86
+msgid "Copy the SKU to EAN"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:87
+msgid "Copy the product ID to EAN"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:88
+msgid "Copy a product meta field to EAN"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:89
+msgid "Copy a product attribute to EAN"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:90
+msgid "Copy EAN to the SKU"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:91
+msgid "Copy EAN to a product meta field"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:92
+msgid "Copy EAN to a product attribute"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:93
+msgid "Copy EAN to the WooCommerce GTIN field"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:94
+msgid "Copy the WooCommerce GTIN field to EAN"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:95
+msgid "Delete all codes"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:119
+msgid "Run a tool"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:121
+msgid "Check first what will change, then run the tool. You can undo the last run. The tool uses the saved settings, so save your changes first."
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:123
+msgid "Tool"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:128
+msgid "Check"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:129
+msgid "Run"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:130
+msgid "Stop"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:131
+msgid "Undo the last run"
+msgstr ""
+
+#. Translators: %1$s: Tool name, %2$s: Date and time.
+#: includes/class-wpfactory-wc-ean-tool-runner.php:161
+msgid "Last run: %1$s, %2$s."
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:176
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:182
+#: includes/class-wpfactory-wc-ean-tool-runner.php:198
+msgid "Unknown tool."
+msgstr ""
+
+#. Translators: %s: Number of orders.
+#: includes/class-wpfactory-wc-ean-tool-runner.php:252
+msgid "%s order will be looked at. Codes that are already saved in it stay as they are."
+msgid_plural "%s orders will be looked at. Codes that are already saved in them stay as they are."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of orders.
+#: includes/class-wpfactory-wc-ean-tool-runner.php:254
+msgid "The codes will be deleted from %s order."
+msgid_plural "The codes will be deleted from %s orders."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of products.
+#: includes/class-wpfactory-wc-ean-tool-runner.php:278
+msgid "%s product will lose its code."
+msgid_plural "%s products will lose their codes."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of products.
+#: includes/class-wpfactory-wc-ean-tool-runner.php:299
+msgid "%s product has a code to copy."
+msgid_plural "%s products have a code to copy."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of products.
+#: includes/class-wpfactory-wc-ean-tool-runner.php:302
+msgid "%s product has two different codes and stays as it is. See Tools > Code Check."
+msgid_plural "%s products have two different codes and stay as they are. See Tools > Code Check."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of products.
+#: includes/class-wpfactory-wc-ean-tool-runner.php:306
+msgid "%s code is not a valid GTIN and is not copied."
+msgid_plural "%s codes are not a valid GTIN and are not copied."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of products.
+#: includes/class-wpfactory-wc-ean-tool-runner.php:311
+msgid "%s product has a code to copy. The value in the other field will be replaced."
+msgid_plural "%s products have a code to copy. The values in the other field will be replaced."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:313
+msgid "This tool cannot be undone."
+msgstr ""
+
+#. Translators: %s: Number of products.
+#: includes/class-wpfactory-wc-ean-tool-runner.php:317
+msgid "%s product has no code and can get one."
+msgid_plural "%s products have no code and can get one."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of products.
+#: includes/class-wpfactory-wc-ean-tool-runner.php:319
+msgid "%s product already has a code and stays as it is."
+msgid_plural "%s products already have a code and stay as they are."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of codes.
+#: includes/class-wpfactory-wc-ean-tool-runner.php:323
+msgid "The list has %s code."
+msgid_plural "The list has %s codes."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:326
+msgid "The country prefix is for codes inside your own shop only. Google and marketplaces do not accept these codes."
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:403
+msgid "Nothing is running."
+msgstr ""
+
+#. Translators: %s: Number of changes.
+#: includes/class-wpfactory-wc-ean-tool-runner.php:449
+msgid "Done: %s change."
+msgid_plural "Done: %s changes."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %1$s: Number of finished items, %2$s: Total number of items.
+#: includes/class-wpfactory-wc-ean-tool-runner.php:452
+msgid "%1$s of %2$s"
+msgstr ""
+
+#: includes/class-wpfactory-wc-ean-tool-runner.php:588
+msgid "There is nothing to undo."
+msgstr ""
+
+#. Translators: %s: Number of values.
+#: includes/class-wpfactory-wc-ean-tool-runner.php:640
+msgid "%s value is back to what it was."
+msgid_plural "%s values are back to what they were."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of values.
+#: includes/class-wpfactory-wc-ean-tool-runner.php:643
+msgid "%s value was changed after the run and stays as it is."
+msgid_plural "%s values were changed after the run and stay as they are."
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/class-wpfactory-wc-ean.php:198
 msgid "Settings"
@@ -263,229 +507,9 @@ msgstr ""
 msgid "Go Pro"
 msgstr ""
 
-#: includes/pro/class-wpfactory-wc-ean-compatibility-barcodes.php:136
-#: includes/pro/class-wpfactory-wc-ean-compatibility-barcodes.php:234
-#: includes/pro/class-wpfactory-wc-ean-compatibility-barcodes.php:264
-#: includes/pro/class-wpfactory-wc-ean-display-barcodes.php:150
-#: includes/pro/class-wpfactory-wc-ean-export-barcodes.php:43
-#: includes/settings/class-wpfactory-wc-ean-settings-barcodes-compatibility.php:153
-#: includes/settings/class-wpfactory-wc-ean-settings-barcodes-compatibility.php:217
-#: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:103
-msgid "Barcode"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-display-barcodes.php:151
-#: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:103
-msgid "2D barcode"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-export-barcodes.php:43
-msgid "2D Barcode"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-export-barcodes.php:44
-msgid "image link"
-msgstr ""
-
-#. Translators: %d: Field number.
-#. Translators: %d: Field ID.
-#: includes/pro/class-wpfactory-wc-ean-extra-field.php:73
-#: includes/settings/class-wpfactory-wc-ean-settings-extra-field.php:45
-#: includes/settings/class-wpfactory-wc-ean-settings-extra-field.php:94
-#: includes/settings/class-wpfactory-wc-ean-settings-extra-fields.php:79
-#: includes/settings/class-wpfactory-wc-ean-settings-extra-fields.php:86
-msgid "Extra field #%d"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:49
-msgid "Barcode Options"
-msgstr ""
-
-#. Translators: %s: Placeholder name.
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:52
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:94
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:147
-msgid "For the %s placeholder."
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:59
-msgid "Barcode width"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:60
-msgid "Width of a single bar element in pixels."
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:67
-msgid "Barcode height"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:68
-msgid "Height of a single bar element in pixels."
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:75
-msgid "Barcode color"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:91
-msgid "2D Barcode Options"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:101
-msgid "2D barcode width"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:102
-msgid "Width of a single rectangle element in pixels."
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:109
-msgid "2D barcode height"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:110
-msgid "Height of a single rectangle element in pixels."
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:117
-msgid "2D barcode color"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:123
-msgid "2D barcode content"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:129
-msgid "Product EAN"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:130
-msgid "Product URL"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:144
-msgid "Product Image Options"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:154
-msgid "Product image width"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:155
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:163
-msgid "In pixels."
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:162
-msgid "Product image height"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:170
-msgid "Product image size"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:171
-msgid "Accepts any registered image size name."
-msgstr ""
-
-#. Translators: %s: Placeholder list.
-#: includes/pro/class-wpfactory-wc-ean-print-deprecated.php:199
-msgid "Deprecated placeholders: %s."
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print.php:118
-msgid "Print quantity"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print.php:167
-msgid "Qty"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print.php:168
-msgid "Leave blank or set to zero to use the default quantity."
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print.php:345
-#: includes/pro/class-wpfactory-wc-ean-print.php:375
-#: includes/pro/class-wpfactory-wc-ean-print.php:400
-#: includes/pro/class-wpfactory-wc-ean-print.php:585
-msgid "Print barcodes"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print.php:374
-#: includes/pro/class-wpfactory-wc-ean-print.php:399
-msgid "Get barcodes PDF"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print.php:391
-msgid "Refunded items"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print.php:449
-#: includes/pro/class-wpfactory-wc-ean-print.php:476
-#: includes/pro/class-wpfactory-wc-ean-print.php:499
-#: includes/pro/class-wpfactory-wc-ean-print.php:529
-msgid "Print barcode"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print.php:475
-#: includes/pro/class-wpfactory-wc-ean-print.php:498
-#: includes/pro/class-wpfactory-wc-ean-print.php:528
-msgid "Get barcode PDF"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print.php:486
-#: includes/settings/class-wpfactory-wc-ean-settings-print.php:425
-msgid "Variations"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-print.php:772
-#: includes/settings/class-wpfactory-wc-ean-settings-barcodes-compatibility.php:27
-#: includes/settings/class-wpfactory-wc-ean-settings-barcodes-compatibility.php:45
-#: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:27
-msgid "Barcodes"
-msgstr ""
-
-#. Translators: %1$s: Product ID, %2$s: Action, %3$s: Result.
-#: includes/pro/class-wpfactory-wc-ean-pro.php:205
-msgid "Product ID: %1$s; action: %2$s; result: %3$s;"
-msgstr ""
-
-#. Translators: %1$s: Product ID, %2$s: Result.
-#: includes/pro/class-wpfactory-wc-ean-pro.php:225
-msgid "Product ID: %1$s; action: set (min_stock); result: %2$s;"
-msgstr ""
-
-#. Translators: %1$s: Product ID, %2$s: Result.
-#: includes/pro/class-wpfactory-wc-ean-pro.php:234
-msgid "Product ID: %1$s; action: set (max_stock); result: %2$s;"
-msgstr ""
-
-#. Translators: %s: Error message.
-#: includes/pro/class-wpfactory-wc-ean-pro.php:242
-#: includes/pro/class-wpfactory-wc-ean-pro.php:249
-#: includes/pro/class-wpfactory-wc-ean-pro.php:285
-#: includes/pro/class-wpfactory-wc-ean-pro.php:292
-msgid "Error: %s"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-pro.php:243
-#: includes/pro/class-wpfactory-wc-ean-pro.php:286
-msgid "Empty or wrong security token."
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-pro.php:250
-msgid "Product ID or security token param not set."
-msgstr ""
-
-#. Translators: %1$s: Product ID, %2$s: Quantity, %3$s: User ID.
-#: includes/pro/class-wpfactory-wc-ean-pro.php:277
-msgid "Product ID: %1$s; action: add_to_cart; qty: %2$s; user_id: %3$s;"
-msgstr ""
-
-#: includes/pro/class-wpfactory-wc-ean-pro.php:293
-msgid "Product ID, user ID, quantity or security token param not set."
+#. Plugin Name of the plugin
+#: ean-for-woocommerce.php
+msgid "EAN Barcode Generator for WooCommerce: UPC, ISBN & GTIN Inventory"
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-advanced.php:25
@@ -526,6 +550,8 @@ msgstr ""
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:149
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:182
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:315
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:45
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:53
 #: includes/settings/class-wpfactory-wc-ean-settings-compatibility.php:47
 #: includes/settings/class-wpfactory-wc-ean-settings-compatibility.php:79
 #: includes/settings/class-wpfactory-wc-ean-settings-compatibility.php:94
@@ -545,14 +571,17 @@ msgstr ""
 #: includes/settings/class-wpfactory-wc-ean-settings-general.php:268
 #: includes/settings/class-wpfactory-wc-ean-settings-general.php:276
 #: includes/settings/class-wpfactory-wc-ean-settings-general.php:296
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:331
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:304
 #: includes/settings/class-wpfactory-wc-ean-settings-general.php:339
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:400
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:426
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:449
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:457
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:474
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:533
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:347
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:408
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:434
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:464
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:472
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:489
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:548
+#: includes/settings/class-wpfactory-wc-ean-settings-gtin.php:50
+#: includes/settings/class-wpfactory-wc-ean-settings-labels.php:69
 #: includes/settings/class-wpfactory-wc-ean-settings-print.php:439
 #: includes/settings/class-wpfactory-wc-ean-settings-print.php:525
 #: includes/settings/class-wpfactory-wc-ean-settings-print.php:533
@@ -580,15 +609,16 @@ msgstr ""
 msgid "This is used only if \"%1$s\" option is set to \"%2$s\"."
 msgstr ""
 
+#. Translators: %1$s: Option title, %2$s: Option value.
 #: includes/settings/class-wpfactory-wc-ean-settings-advanced.php:77
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:129
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:388
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:396
 msgid "Variable products: Position in variation"
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-advanced.php:78
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:135
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:394
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:402
 msgid "Product meta"
 msgstr ""
 
@@ -634,7 +664,7 @@ msgid "Choose file and \"Save changes\" to import."
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-advanced.php:126
-#: includes/settings/class-wpfactory-wc-ean-settings.php:135
+#: includes/settings/class-wpfactory-wc-ean-settings.php:526
 msgid "Reset"
 msgstr ""
 
@@ -644,6 +674,13 @@ msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-advanced.php:128
 msgid "Check the box and \"Save changes\" to reset."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-barcodes-compatibility.php:27
+#: includes/settings/class-wpfactory-wc-ean-settings-barcodes-compatibility.php:45
+#: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:27
+#: includes/settings/class-wpfactory-wc-ean-settings.php:207
+msgid "Barcodes"
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes-compatibility.php:27
@@ -779,6 +816,12 @@ msgstr ""
 msgid "Used only if the \"Position\" option is set to the \"As a separate column\"."
 msgstr ""
 
+#: includes/settings/class-wpfactory-wc-ean-settings-barcodes-compatibility.php:153
+#: includes/settings/class-wpfactory-wc-ean-settings-barcodes-compatibility.php:217
+#: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:103
+msgid "Barcode"
+msgstr ""
+
 #. Translators: %s: `class`.
 #. Translators: %s: `style`.
 #. Translators: %s: HTML attribute.
@@ -857,9 +900,9 @@ msgstr ""
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:74
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:189
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:259
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:346
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:410
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:433
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:354
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:418
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:441
 #: includes/settings/class-wpfactory-wc-ean-settings-print.php:391
 msgid "Template"
 msgstr ""
@@ -872,7 +915,7 @@ msgid "You should use %s shortcode here."
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:87
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:295
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:303
 msgid "Admin products list column"
 msgstr ""
 
@@ -882,9 +925,13 @@ msgid "Add \"Barcode\" column to %s."
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:93
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:302
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:310
 #: includes/settings/class-wpfactory-wc-ean-settings-print.php:93
 msgid "admin products list"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:103
+msgid "2D barcode"
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:108
@@ -893,7 +940,7 @@ msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:121
 #: includes/settings/class-wpfactory-wc-ean-settings-extra-field.php:123
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:338
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:346
 msgid "Single product page"
 msgstr ""
 
@@ -904,12 +951,13 @@ msgstr ""
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:136
 #: includes/settings/class-wpfactory-wc-ean-settings-compatibility.php:321
 #: includes/settings/class-wpfactory-wc-ean-settings-general.php:79
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:395
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:403
 msgid "Description"
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:140
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:399
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:407
+#: includes/settings/class-wpfactory-wc-ean-settings.php:313
 msgid "Shop pages"
 msgstr ""
 
@@ -918,7 +966,7 @@ msgid "Show barcode on shop (e.g., category) pages on frontend."
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:148
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:425
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:433
 msgid "Cart"
 msgstr ""
 
@@ -931,14 +979,14 @@ msgid "Cart template"
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:176
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:527
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:542
 msgid "Orders & Emails"
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:181
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:247
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:532
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:659
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:547
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:674
 msgid "Orders"
 msgstr ""
 
@@ -947,12 +995,12 @@ msgid "Show barcode image on admin order edit page."
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:196
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:549
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:564
 msgid "Order items table"
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:197
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:550
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:565
 msgid "Pages"
 msgstr ""
 
@@ -961,12 +1009,12 @@ msgid "Show barcode image in order items table on <strong>pages</strong>."
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:199
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:553
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:568
 msgid "E.g.: \"thank you\" (i.e., \"order received\") page, \"view order\" page (in \"my account\")."
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:206
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:561
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:576
 msgid "Emails"
 msgstr ""
 
@@ -975,32 +1023,32 @@ msgid "Show barcode image in order items table in <strong>emails</strong>."
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:208
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:564
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:579
 msgid "You can limit it to the specific emails in the \"Emails list\" option below."
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:216
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:572
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:587
 msgid "Emails list"
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:217
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:574
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:589
 msgid "Leave empty to add to all emails."
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:218
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:575
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:590
 msgid "Ignored unless the \"Emails\" option above is enabled."
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:230
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:615
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:630
 msgid "REST API"
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:235
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:620
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:635
 msgid "Products"
 msgstr ""
 
@@ -1011,11 +1059,11 @@ msgstr ""
 #. Translators: %s: URL.
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:239
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:251
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:624
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:637
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:649
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:663
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:676
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:639
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:652
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:664
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:678
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:691
 msgid "E.g.: %s"
 msgstr ""
 
@@ -1084,13 +1132,108 @@ msgid "Suppress PHP errors when generating barcode."
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:328
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:691
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:706
 msgid "Notes"
 msgstr ""
 
 #. Translators: %s: Shortcode name.
 #: includes/settings/class-wpfactory-wc-ean-settings-barcodes.php:333
 msgid "You can also output barcode with %s shortcode."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:25
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:104
+msgid "Code Check"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:39
+msgid "Code Rules"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:44
+msgid "One code, one product"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:46
+msgid "A code that another product already uses is not saved when you edit a product. You see which product has it."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:52
+msgid "Only valid codes for Google"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:54
+msgid "Invalid and in-store codes are left out of the product structured data, and a product never gets two different codes there."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:60
+msgid "Copied products"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:61
+msgid "Generate a new code"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:62
+msgid "A copy of a product gets its own code, made with the settings in Tools > Generate."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:88
+msgid "Simple products and variations without a code."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:89
+msgid "The code does not fit the type in the EAN settings, or its check digit is wrong."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:90
+msgid "Two or more products have the same code."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:91
+msgid "Codes that start with 02, 04 or 2 are for use inside one shop. Google and marketplaces do not accept them."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:92
+msgid "The WooCommerce GTIN field of the product has another code."
+msgstr ""
+
+#. Translators: %s: Number of products.
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:109
+msgid "%s product or variation checked. Nothing is changed."
+msgid_plural "%s products and variations checked. Nothing is changed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:121
+msgid "All codes are fine."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:150
+msgid "Product"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:153
+#: includes/settings/class-wpfactory-wc-ean-settings-gtin.php:25
+#: includes/settings/class-wpfactory-wc-ean-settings-gtin.php:40
+msgid "WooCommerce GTIN"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:171
+msgid "Open in the products list"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:174
+msgid "Previous"
+msgstr ""
+
+#. Translators: %1$s: Page number, %2$s: Number of pages.
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:179
+msgid "Page %1$s of %2$s"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-code-check.php:183
+msgid "Next"
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-compatibility.php:46
@@ -1172,9 +1315,9 @@ msgstr ""
 
 #. Translators: %s: Placeholder name.
 #: includes/settings/class-wpfactory-wc-ean-settings-compatibility.php:158
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:350
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:414
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:437
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:358
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:422
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:445
 msgid "Available placeholder: %s."
 msgstr ""
 
@@ -1247,6 +1390,14 @@ msgstr ""
 msgid "This will fix the \"Products\" tab in the %s plugin (when the frontend search is enabled in our plugin)."
 msgstr ""
 
+#. Translators: %d: Field ID.
+#: includes/settings/class-wpfactory-wc-ean-settings-extra-field.php:45
+#: includes/settings/class-wpfactory-wc-ean-settings-extra-field.php:94
+#: includes/settings/class-wpfactory-wc-ean-settings-extra-fields.php:79
+#: includes/settings/class-wpfactory-wc-ean-settings-extra-fields.php:86
+msgid "Extra field #%d"
+msgstr ""
+
 #: includes/settings/class-wpfactory-wc-ean-settings-extra-field.php:72
 msgid "Enable field"
 msgstr ""
@@ -1272,7 +1423,7 @@ msgid "This will show the field on single product page on frontend."
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-extra-field.php:131
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:456
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:471
 #: includes/settings/class-wpfactory-wc-ean-settings-order-tools.php:76
 msgid "Search"
 msgstr ""
@@ -1283,7 +1434,7 @@ msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-extra-field.php:139
 #: includes/settings/class-wpfactory-wc-ean-settings-extra-fields.php:58
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:473
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:488
 msgid "Product structured data"
 msgstr ""
 
@@ -1292,6 +1443,7 @@ msgid "This will add the field to the product structured data, e.g., for Google 
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-extra-fields.php:25
+#: includes/settings/class-wpfactory-wc-ean-settings.php:209
 msgid "Extra Fields"
 msgstr ""
 
@@ -1542,194 +1694,275 @@ msgstr ""
 msgid "E.g., when searching for a product when creating new order in admin area."
 msgstr ""
 
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:295
+msgid "Admin order search"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:297
+msgid "Type or scan a code in the search box of the orders list to find the orders with that product."
+msgstr ""
+
 #. Translators: %1$s: Column title, %2$s: Admin product list link.
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:299
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:307
 msgid "This will add \"%1$s\" column to %2$s."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:311
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:319
 msgid "Validate"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:313
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:321
 msgid "Validate EAN in column."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:314
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:322
 msgid "Invalid EANs will be marked red."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:322
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:330
 msgid "Show duplicates"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:323
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:331
 msgid "Show duplicate variation EANs for variable products."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:330
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:338
 msgid "Admin product duplicate"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:332
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:340
 msgid "This will copy EAN on admin \"Duplicate\" product action."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:340
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:348
 msgid "This will show EAN on single product page on frontend."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:354
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:418
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:441
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:362
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:426
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:449
 msgid "You can also use shortcodes here."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:361
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:369
 msgid "Positions"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:362
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:370
 msgid "You can select multiple positions at once."
 msgstr ""
 
 #. Translators: %s: Position title.
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:376
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:384
 msgid "Position priority: \"%s\""
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:379
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:387
 msgid "Fine-tune the position."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:402
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:410
 msgid "This will show EAN on shop (e.g., category) pages on frontend."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:427
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:435
 msgid "This will show EAN on the cart page."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:448
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:456
+msgid "Show in the Cart block"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:457
+msgid "For a cart page made with the WooCommerce Cart block. The \"Cart\" option above must be enabled. The block shows the title and the code, not the template."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:463
 msgid "Checkout"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:450
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:465
 msgid "This will show EAN on the checkout page."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:458
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:473
 msgid "This will enable searching by EAN on frontend."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:465
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:480
 msgid "\"Flatsome\" theme"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:466
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:481
 msgid "This will enable searching by EAN in \"Flatsome\" theme's \"LIVE SEARCH\"."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:476
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:491
 msgid "This will add EAN to the product structured data, e.g., for Google Search Console."
 msgstr ""
 
 #. Translators: %s: Plugin name.
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:484
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:499
 msgid "\"%s\" plugin"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:485
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:491
+#. Translators: %s: Plugin name.
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:500
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:506
 msgid "Rank Math SEO"
 msgstr ""
 
 #. Translators: %s: Plugin link.
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:489
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:504
 msgid "This will add EAN to the product structured data generated by the %s plugin."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:500
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:515
 msgid "Automatic key"
 msgstr ""
 
 #. Translators: %1$s-%5$s: Key.
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:503
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:518
 msgid "If enabled, will use the key based on EAN type, i.e., %1$s for EAN-8, %2$s for UPC-A, %3$s for EAN-13, ISBN-13 and JAN, %4$s for EAN-14, and %5$s for all other types."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:516
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:531
 msgid "Custom key"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:517
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:532
 msgid "Ignored, unless the \"Automatic key\" option above is disabled."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:534
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:549
 msgid "Add EAN to new order items meta."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:541
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:556
 msgid "Admin order"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:542
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:557
 msgid "Add EAN to new order items meta for orders created by admin."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:552
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:567
 msgid "This will show EAN in order items table on <strong>pages</strong>."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:563
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:578
 msgid "This will show EAN in order items table in <strong>emails</strong>."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:585
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:600
 msgid "Template (HTML)"
 msgstr ""
 
 #. Translators: %s: Placeholder list.
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:588
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:602
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:603
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:617
 msgid "Available placeholder(s): %s"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:599
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:614
 msgid "Template (Plain text (emails only))"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:621
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:636
 msgid "Add EAN to each product object in REST API responses"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:633
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:672
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:648
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:687
 msgid "Search by EAN"
 msgstr ""
 
 #. Translators: %s: Parameter name.
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:643
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:658
 msgid "Alternatively, you can enable the \"Search > This will enable searching by EAN on frontend\" option, and then search using the standard %s parameter:"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:660
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:675
 msgid "Add EAN to each order object in REST API responses"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:679
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:694
 msgid "Please note that the \"Orders > Add EAN to new order items meta\" option must be enabled."
 msgstr ""
 
 #. Translators: %s: Shortcode name.
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:695
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:710
 msgid "You can also output EAN with %s shortcode."
 msgstr ""
 
 #. Translators: %s: Meta key.
-#: includes/settings/class-wpfactory-wc-ean-settings-general.php:700
+#: includes/settings/class-wpfactory-wc-ean-settings-general.php:715
 msgid "EAN is stored in product meta with %s key. You may need this for some third-party plugins, e.g., for product import."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-gtin.php:42
+msgid "WooCommerce has its own field for the same code: \"GTIN, UPC, EAN, or ISBN\" on the Inventory tab of a product. Google, marketplaces and feed plugins read that field."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-gtin.php:43
+msgid "It needs WooCommerce 9.2 or newer, and a \"Meta key\" in Advanced that is not the WooCommerce field."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-gtin.php:49
+msgid "Keep both the same"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-gtin.php:51
+msgid "When a code changes in one field, it is copied to the other one. This also works for imports and the REST API. Codes that are already saved do not change until you edit them."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-gtin.php:58
+msgid "If both fields change"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-gtin.php:59
+msgid "Used when both fields get a different code at the same time."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-gtin.php:65
+msgid "Use the EAN field of this plugin"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-gtin.php:66
+msgid "Use the WooCommerce GTIN field"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-labels.php:25
+msgid "Labels"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-labels.php:44
+msgid "Print Labels"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-labels.php:45
+msgid "Print barcode labels for products or for a whole order, on label sheets or on a label printer. You see the label before you print it."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-labels.php:50
+msgid "Paper"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-labels.php:55
+msgid "Avery sheets, A4 paper, Dymo and Zebra rolls, or your own size"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-labels.php:59
+msgid "On the label"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-labels.php:64
+msgid "Product name, variation, SKU, price, shop name, barcode or QR code"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-labels.php:68
+msgid "\"Print labels\" in lists and orders"
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-order-tools.php:25
@@ -1740,7 +1973,7 @@ msgstr ""
 #. Translators: %s: Dashicon.
 #: includes/settings/class-wpfactory-wc-ean-settings-order-tools.php:43
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:127
-msgid "Check the %s box and \"Save changes\" to run the tool. Please note that there is no undo for these tools."
+msgid "Check the %s box and \"Save changes\" to run the tool. To see first what will change, use \"Run a tool\" above."
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-order-tools.php:50
@@ -1752,9 +1985,11 @@ msgstr ""
 msgid "Add EANs to all order items"
 msgstr ""
 
+#. Translators: %s: Tool name.
 #: includes/settings/class-wpfactory-wc-ean-settings-order-tools.php:58
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:140
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:352
+#: includes/settings/class-wpfactory-wc-ean-settings.php:322
 msgid "Delete"
 msgstr ""
 
@@ -1770,22 +2005,27 @@ msgstr ""
 msgid "Searches orders by EAN (item meta)."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-print-products.php:26
+#: includes/settings/class-wpfactory-wc-ean-settings-print-products.php:34
 msgid "Print Products"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-print-products.php:48
+#: includes/settings/class-wpfactory-wc-ean-settings-print-products.php:84
+msgid "Each page of products is printed on its own."
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings-print-products.php:98
 msgid "Save changes"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-print-products.php:48
+#: includes/settings/class-wpfactory-wc-ean-settings-print-products.php:98
 #: includes/settings/class-wpfactory-wc-ean-settings-print.php:25
 #: includes/settings/class-wpfactory-wc-ean-settings-print.php:572
 #: includes/settings/class-wpfactory-wc-ean-settings-print.php:573
+#: includes/settings/class-wpfactory-wc-ean-settings.php:208
 msgid "Print"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings-print-products.php:62
+#: includes/settings/class-wpfactory-wc-ean-settings-print-products.php:112
 msgid "Print Products Tool"
 msgstr ""
 
@@ -1890,6 +2130,7 @@ msgstr ""
 msgid "Page break margin"
 msgstr ""
 
+#. Translators: %1$s: Option name, %2$s: Option value.
 #: includes/settings/class-wpfactory-wc-ean-settings-print.php:149
 #: includes/settings/class-wpfactory-wc-ean-settings-print.php:171
 #: includes/settings/class-wpfactory-wc-ean-settings-print.php:192
@@ -1979,6 +2220,7 @@ msgid "Right"
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-print.php:313
+#: includes/settings/class-wpfactory-wc-ean-settings.php:329
 msgid "Page margins"
 msgstr ""
 
@@ -2015,6 +2257,10 @@ msgstr ""
 msgid "Defines style information (CSS) for the labels."
 msgstr ""
 
+#: includes/settings/class-wpfactory-wc-ean-settings-print.php:425
+msgid "Variations"
+msgstr ""
+
 #: includes/settings/class-wpfactory-wc-ean-settings-print.php:431
 msgid "Do not include"
 msgstr ""
@@ -2044,6 +2290,8 @@ msgstr ""
 msgid "Products > Bulk actions"
 msgstr ""
 
+#. Translators: %1$s: Button type, %2$s: Button type.
+#. Translators: %s: Button type.
 #: includes/settings/class-wpfactory-wc-ean-settings-print.php:466
 #: includes/settings/class-wpfactory-wc-ean-settings-print.php:479
 #: includes/settings/class-wpfactory-wc-ean-settings-print.php:491
@@ -2164,6 +2412,7 @@ msgid "Please note that for the <strong>variable</strong> products, <strong>main
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:27
+#: includes/settings/class-wpfactory-wc-ean-settings.php:206
 msgid "Tools"
 msgstr ""
 
@@ -2171,6 +2420,7 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
+#. Translators: %1$s: Tool name, %2$s: Tool name, %3$s: Tool name.
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:40
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:133
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:147
@@ -2269,7 +2519,7 @@ msgid "List of GS1 country codes."
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:182
-msgid "County prefix (to)"
+msgid "Country prefix (to)"
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:182
@@ -2286,6 +2536,7 @@ msgstr ""
 msgid "If set, prefix will be generated randomly between \"%1$s\" and \"%2$s\" values."
 msgstr ""
 
+#. Translators: %1$s: Prefix from, %2$s: Prefix to.
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:186
 msgid "Prefix from"
 msgstr ""
@@ -2295,11 +2546,11 @@ msgid "Prefix to"
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:195
-msgid "County prefix length"
+msgid "Country prefix length"
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:196
-msgid "For EAN-8 type only. County prefix length for other types will always be 3."
+msgid "For EAN-8 type only. Country prefix length for other types will always be 3."
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-ean-settings-tools.php:203
@@ -2559,18 +2810,138 @@ msgstr ""
 msgid "Require confirmation?"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings.php:129
+#: includes/settings/class-wpfactory-wc-ean-settings.php:156
+msgid "EAN Barcode Generator for WooCommerce"
+msgstr ""
+
+#. Translators: %s: Version number.
+#: includes/settings/class-wpfactory-wc-ean-settings.php:160
+msgid "Version %s"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:165
+msgid "Documentation"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:166
+msgid "Support"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:169
+msgid "Settings sections"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:311
+msgid "Product page in the admin"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:312
+msgid "Products list in the admin"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:314
+msgid "Cart and checkout"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:315
+msgid "Shop search"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:316
+msgid "Google and other search engines"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:320
+msgid "Copy to EAN"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:321
+msgid "Assign from a list"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:323
+msgid "Copy EAN to other fields"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:324
+msgid "All product tools"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:328
+msgid "Label"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:330
+msgid "Text on the label"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:407
+msgid "Pro"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:408
+msgid "Unlock with Pro"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:453
+msgid "Barcodes and QR codes in the shop, emails and admin"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:454
+msgid "Labels for Avery sheets, A4 paper, Dymo and Zebra rolls"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:455
+msgid "See the label before you print it"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:456
+msgid "Print the labels of an order in one click"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:457
+msgid "Barcodes in PDF invoices and packing slips"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:458
+msgid "Extra code fields, for example MPN or ASIN"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:461
+msgid "Do more with Pro"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:463
+msgid "Get the Pro version"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:520
 msgid "Reset Settings"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings.php:134
+#: includes/settings/class-wpfactory-wc-ean-settings.php:525
 msgid "Reset section settings"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings.php:136
+#: includes/settings/class-wpfactory-wc-ean-settings.php:527
 msgid "Check the box and save changes to reset."
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-ean-settings.php:179
+#: includes/settings/class-wpfactory-wc-ean-settings.php:570
 msgid "Your settings have been reset."
 msgstr ""
+
+#: includes/settings/class-wpfactory-wc-ean-settings.php:586
+msgid "Your settings have been saved."
+msgstr ""
+
+#. Description of the plugin
+#: ean-for-woocommerce.php
+msgid "Manage product GTIN (EAN, UPC, ISBN, etc.) in WooCommerce. Beautifully."
+msgstr ""
+
+#. Author of the plugin
+#: ean-for-woocommerce.php
+msgid "WPFactory"
+msgstr ""
+

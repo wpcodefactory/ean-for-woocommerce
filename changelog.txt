@@ -1,5 +1,23 @@
 == Changelog ==
 
+= 6.0.0 - 29/12/2026 =
+* Dev - New settings design: tabs in a header bar, cards, switches and a Save button that stays in view.
+* Dev - General - WooCommerce GTIN - "Keep both the same" option and two copy tools added: the EAN field and the WooCommerce "GTIN, UPC, EAN, or ISBN" field stay in sync. On in new stores, off in existing stores.
+* Dev - Tools - Code Check - Report of missing, invalid, repeated and in-store codes added, with a link to these products in the products list.
+* Dev - Tools - Code Check - "One code, one product", "Only valid codes for Google" and "Copied products" options added.
+* Dev - Tools - "Run a tool" added: see how many products will change, run the tool in small steps, and undo the last run.
+* Dev - General - "Admin order search" option added: find orders by EAN in the orders list.
+* Dev - General - Cart - "Show in the Cart block" option added.
+* Fix - Product Tools - Generate - The same code was given to more than one product, for example with EAN-8 or with a long seed prefix. Codes that are already saved do not change.
+* Fix - Search - Products found by name disappeared from the results when another product had an EAN with the same text. The same for an empty search.
+* Fix - Checkout block - EAN disappeared after the address was filled in.
+* Fix - Product Tools - Assign from the list - A code could be assigned twice when the tool was stopped. Opening "Add new product" no longer takes a code from the list.
+* Fix - Product Tools - Copy to SKU - SKU was not saved in the WooCommerce lookup table, and SKUs of other products were not checked.
+* Fix - Order Tools - Add - Codes that are already saved in orders are no longer overwritten.
+* Fix - Generate button and product meta shortcode - User permissions are checked.
+* Fix - Shortcodes - Product image - PHP warning for products without an image.
+* Fix - Saved message is shown in all sections.
+
 = 5.6.1 - 18/11/2026 =
 * Dev - Coding standards improved.
 * Dev - WPFactory Admin Menu - Library updated (to v1.1.4).
